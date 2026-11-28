@@ -1,7 +1,7 @@
 {
   "version": 1,
   "createdAt": "2026-11-10T18:02:55.342Z",
-  "lastCheck": "2026-11-28T20:38:18.210Z",
+  "lastCheck": "2026-11-28T20:52:34.876Z",
   "lastSsqIssue": "2026136",
   "winIssues": [
     "2026129",
@@ -13,7 +13,7 @@
       "name": "吉林省民政厅 · 通知公告",
       "url": "https://mzt.jl.gov.cn/xxgk_2643/tzgg/",
       "status": "ok",
-      "lastCheck": "2026-11-28T20:38:18.333Z",
+      "lastCheck": "2026-11-28T20:52:34.902Z",
       "httpStatus": 200,
       "error": "",
       "items": [
@@ -29,7 +29,7 @@
       "name": "吉林省财政厅 · 通知公告",
       "url": "https://czt.jl.gov.cn/xwfb/tzgg/",
       "status": "ok",
-      "lastCheck": "2026-11-28T20:38:22.248Z",
+      "lastCheck": "2026-11-28T20:52:38.651Z",
       "httpStatus": 200,
       "error": "",
       "items": [
@@ -75,7 +75,7 @@
       "name": "中国福彩网 · 公益金使用公告",
       "url": "https://www.cwl.gov.cn/fcgy/gyjxm/",
       "status": "ok",
-      "lastCheck": "2026-11-28T20:38:25.210Z",
+      "lastCheck": "2026-11-28T20:52:42.330Z",
       "httpStatus": 200,
       "error": "",
       "items": [
@@ -325,7 +325,7 @@
       "name": "中国福彩网 · 政策法规（财政部）",
       "url": "https://www.cwl.gov.cn/zcfg/czb/",
       "status": "ok",
-      "lastCheck": "2026-11-28T20:38:26.208Z",
+      "lastCheck": "2026-11-28T20:52:43.276Z",
       "httpStatus": 200,
       "error": "",
       "items": [
@@ -395,7 +395,7 @@
       "name": "中国福彩网 · 双色球开奖数据 API",
       "url": "https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=ssq&issueCount=5",
       "status": "ok",
-      "lastCheck": "2026-11-28T20:38:26.945Z",
+      "lastCheck": "2026-11-28T20:52:44.012Z",
       "httpStatus": 200,
       "error": "",
       "items": [
@@ -435,7 +435,7 @@
       "name": "吉林福彩网（官网）",
       "url": "https://www.jlfc.com.cn/",
       "status": "failed",
-      "lastCheck": "2026-11-28T20:38:27.721Z",
+      "lastCheck": "2026-11-28T20:52:44.799Z",
       "httpStatus": null,
       "error": "https://www.jlfc.com.cn/ -> fetch failed",
       "dns": "175.19.190.69",
@@ -764,5 +764,5 @@
       "content": "省民政厅分配福彩公益金13709万元：老年人福利8275万元（60.36%）、残疾人福利2724万元（19.87%）、儿童福利1615万元（11.78%）。"
     }
   ],
-  "updatedAt": "2026-11-28T20:38:18.210Z"
+  "updatedAt": "2026-11-28T20:52:34.876Z"
 }

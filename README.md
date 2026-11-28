@@ -80,6 +80,26 @@ node scripts/update.mjs  # 抓取最新开奖 + 重算三模式推荐 + 生成�
 
 - 改完运行 `node scripts/fetch_jilin.mjs`；吉林专区会显示新来源与最近抓取状态，某个来源失败时自动降级到其余来源（状态标记 partial）。
 
+## 按 IP 自动识别访问地区
+
+省级官网入口不必写死成吉林：页面会按访客公网 IP 自动识别省份，也可手动切换。
+
+- 配置在 [`config/regions.json`](config/regions.json)：31 个省级行政区的 `official` 官方入口（福彩中心 / 财政厅 / 民政厅），`monitored` 指定实际监控的省份（默认「吉林」），`geoApi` 可换成自建 IP 归属地接口（默认 `ip-api.com`，HTTP、免 Key）。
+- 前端调用 `GET /api/region`：
+  - 内网 / 环回地址（10/172.16–31/192.168/127/::1 等）→ `reason: private-ip`，使用默认地区；
+  - 公网 IP → 查归属地并匹配省份，返回 `{ region, detected, auto: true }`；
+  - 查询失败 / 境外 / 未收录省份 → 回退默认地区（`reason` 说明原因）；
+  - 结果服务端缓存 6 小时，IP 只以掩码形式返回（如 `1.2.*.*`）。
+- 页面「吉林专区 → 访问地区」卡片可手动切换省份：切换后「官方入口」与该省「本地中奖」随之变化，政策 / 公益金 / 告警仍来自 `monitored` 省份；选择记在浏览器 `localStorage`，点「按 IP 重新识别」恢复自动。
+- 想把监控省份整体换成别的省（服务端全局，影响抓取）：
+
+  ```bash
+  REGION=广东 node scripts/fetch_jilin.mjs      # 抓取并用广东官方入口做基线
+  REGION=广东 node server.mjs                   # 页面 / 接口显示广东
+  ```
+
+  也可以是 `config/regions.json` 的 `monitored` 字段（`REGION` 环境变量优先）。省级官网常年改版，链接失效时改配置里的 `url` 或把该项 `enabled: false` 即可。
+
 ## 页面结构（7 个 Tab）
 
 页面已从长滚动改为标签页，只渲染当前 Tab，支持深链与记忆上次位置（`localStorage`）：

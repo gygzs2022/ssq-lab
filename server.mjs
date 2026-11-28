@@ -287,6 +287,103 @@ function chatRateOk(ip) {
   return true;
 }
 
+// ---------- 地区识别: 按访问者 IP 自动选择省级数据源 ----------
+const REGIONS_FILE = path.join(ROOT, "config", "regions.json");
+const REGION_GEO_TTL = 6 * 3600 * 1000;
+const REGION_GEO_MAX = 500;
+const regionGeoCache = new Map(); // ip -> { ts, geo }
+const PROVINCE_SUFFIXES = ["壮族自治区", "回族自治区", "维吾尔自治区", "特别行政区", "自治区", "省", "市"];
+
+function normProvinceName(raw) {
+  let s = String(raw || "").trim();
+  if (!s) return "";
+  for (const suf of PROVINCE_SUFFIXES) {
+    if (s.length > suf.length && s.endsWith(suf)) { s = s.slice(0, -suf.length); break; }
+  }
+  return s;
+}
+function isPrivateIp(ip) {
+  const s = String(ip || "").trim();
+  if (!s) return true;
+  if (s === "::1" || s.toLowerCase() === "localhost") return true;
+  if (/^f[cd][0-9a-f:]*$/i.test(s) || /^fe80:/i.test(s)) return true;
+  const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s);
+  if (!m) return !/^[0-9a-f:.]+$/i.test(s); // 合法 IPv6 视为公网
+  const a = Number(m[1]), b = Number(m[2]);
+  if (a === 0 || a === 10 || a === 127) return true;
+  if (a === 192 && b === 168) return true;
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  if (a === 169 && b === 254) return true;
+  if (a === 100 && b >= 64 && b <= 127) return true;
+  return false;
+}
+function maskIp(ip) {
+  const s = String(ip || "");
+  const m = /^(\d{1,3})\.(\d{1,3})\./.exec(s);
+  if (m) return m[1] + "." + m[2] + ".*.*";
+  const parts = s.split(":");
+  return parts.slice(0, 2).join(":") + ":*";
+}
+function clientIp(req) {
+  const xff = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+  return (xff || String(req.socket.remoteAddress || "")).replace(/^::ffff:/, "");
+}
+function loadRegionsConfig() {
+  const cfg = readJson(REGIONS_FILE, null);
+  if (!cfg || !Array.isArray(cfg.regions) || cfg.regions.length === 0) return null;
+  return cfg;
+}
+async function geoLookup(ip, geoApi) {
+  const now = Date.now();
+  const hit = regionGeoCache.get(ip);
+  if (hit && now - hit.ts < REGION_GEO_TTL) return hit.geo;
+  const url = String(geoApi || "http://ip-api.com/json/{ip}?lang=zh-CN&fields=status,country,regionName")
+    .replace("{ip}", encodeURIComponent(ip));
+  let geo = null;
+  try {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 4000);
+    const r = await fetch(url, { signal: ac.signal, headers: { "User-Agent": "ssq-lab/region" } });
+    clearTimeout(timer);
+    const j = await r.json();
+    if (j && (j.status === "success" || j.regionName)) {
+      geo = { country: j.country || "", region: normProvinceName(j.regionName || j.region || "") };
+    }
+  } catch {}
+  if (regionGeoCache.size > REGION_GEO_MAX) regionGeoCache.clear();
+  regionGeoCache.set(ip, { ts: now, geo });
+  return geo;
+}
+async function resolveRegion(req, url, cfg) {
+  const defaultRegion = cfg.default || cfg.monitored || "吉林";
+  const monitored = process.env.REGION || cfg.monitored || defaultRegion;
+  const regions = cfg.regions.map((r) => ({ name: r.name, official: Array.isArray(r.official) ? r.official : [] }));
+  const base = { ok: true, monitored, defaultRegion, autoDetect: cfg.autoDetect !== false, regions };
+  const names = regions.map((r) => r.name);
+  let ip = clientIp(req);
+  // 内网访问时允许 ?ip= 覆盖，方便自测与反向代理前的定位
+  const override = (url.searchParams.get("ip") || "").trim().slice(0, 64);
+  if (override && isPrivateIp(ip) && !isPrivateIp(override)) ip = override;
+  if (!ip || isPrivateIp(ip)) {
+    return { ...base, auto: false, region: defaultRegion, ip: maskIp(ip), detected: "", reason: "private-ip", message: "当前为局域网 / 内网访问，使用默认地区" };
+  }
+  if (cfg.autoDetect === false) {
+    return { ...base, auto: false, region: defaultRegion, ip: maskIp(ip), detected: "", reason: "auto-disabled" };
+  }
+  const geo = await geoLookup(ip, cfg.geoApi);
+  if (!geo || !geo.region) {
+    return { ...base, auto: false, region: defaultRegion, ip: maskIp(ip), detected: "", reason: "geo-failed", message: "IP 归属地查询失败，使用默认地区" };
+  }
+  if (geo.country && !/中国/.test(geo.country)) {
+    return { ...base, auto: true, region: defaultRegion, ip: maskIp(ip), detected: geo.region, country: geo.country, reason: "outside-cn", message: "检测到境外访问，使用默认地区" };
+  }
+  const matched = names.find((n) => n === geo.region) || names.find((n) => n.includes(geo.region) || geo.region.includes(n));
+  if (matched) {
+    return { ...base, auto: true, region: matched, ip: maskIp(ip), detected: geo.region, country: geo.country || "中国", reason: "detected", message: "已按 IP 自动识别为 " + matched };
+  }
+  return { ...base, auto: false, region: defaultRegion, ip: maskIp(ip), detected: geo.region, country: geo.country || "", reason: "unmatched", message: "识别到「" + geo.region + "」，暂无对应省级配置，使用默认地区" };
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://127.0.0.1:" + PORT);
   let p = decodeURIComponent(url.pathname);
@@ -305,6 +402,15 @@ const server = http.createServer(async (req, res) => {
     });
   }
   if (p === "/healthz") return sendJson(res, 200, { ok: true, ts: Date.now(), latestIssue: state.latestIssue });
+  if (p === "/api/region") {
+    const cfg = loadRegionsConfig();
+    if (!cfg) return sendJson(res, 200, { ok: false, auto: false, region: "吉林", defaultRegion: "吉林", regions: [], reason: "no-config", message: "缺少 config/regions.json" });
+    try {
+      return sendJson(res, 200, await resolveRegion(req, url, cfg));
+    } catch (e) {
+      return sendJson(res, 200, { ok: false, auto: false, region: cfg.default || "吉林", defaultRegion: cfg.default || "吉林", regions: [], reason: "error", message: String(e && e.message || e) });
+    }
+  }
   if (p === "/api/refresh") {
     if (REFRESH_TOKEN && url.searchParams.get("token") !== REFRESH_TOKEN) return sendJson(res, 403, { ok: false, message: "缺少或错误的 token" });
     if (state.updating) return sendJson(res, 202, { ok: true, message: "更新进行中" });

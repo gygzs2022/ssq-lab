@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "note": "地区配置：regions 为省级福彩官方入口（可自行增删/修改 URL，official 为空时会提示补充并给出中国福彩网兜底入口）；monitored 指定抓取脚本监控的地区（默认吉林，可用 REGION 环境变量临时覆盖）；autoDetect=true 时服务端会按访问者 IP 自动定位省份（内网 IP 无法定位，回退默认地区）。",
+  "monitored": "吉林",
+  "default": "吉林",
+  "autoDetect": true,
+  "geoApi": "http://ip-api.com/json/{ip}?lang=zh-CN&fields=status,country,regionName",
+  "regions": [
+    {
+      "name": "北京",
+      "official": []
+    },
+    {
+      "name": "天津",
+      "official": [
+        {
+          "name": "天津福彩官网",
+          "url": "https://www.tjflcpw.com/"
+        }
+      ]
+    },
+    {
+      "name": "河北",
+      "official": [
+        {
+          "name": "河北福彩官网",
+          "url": "https://www.yzfcw.com/"
+        }
+      ]
+    },
+    {
+      "name": "山西",
+      "official": []
+    },
+    {
+      "name": "内蒙古",
+      "official": []
+    },
+    {
+      "name": "辽宁",
+      "official": [
+        {
+          "name": "辽宁福彩官网",
+          "url": "https://www.lnlotto.com"
+        }
+      ]
+    },
+    {
+      "name": "吉林",
+      "official": [
+        {
+          "name": "吉林福彩官网",
+          "url": "https://www.jlfc.com.cn"
+        },
+        {
+          "name": "吉林省民政厅",
+          "url": "https://mzt.jl.gov.cn/xxgk_2643/tzgg/"
+        },
+        {
+          "name": "吉林省财政厅",
+          "url": "https://czt.jl.gov.cn/xwfb/tzgg/"
+        }
+      ]
+    },
+    {
+      "name": "黑龙江",
+      "official": [
+        {
+          "name": "黑龙江福彩官网",
+          "url": "https://www.lottost.cn"
+        }
+      ]
+    },
+    {
+      "name": "上海",
+      "official": [
+        {
+          "name": "上海福彩官网",
+          "url": "https://www.swlc.net.cn/"
+        }
+      ]
+    },
+    {
+      "name": "江苏",
+      "official": [
+        {
+          "name": "江苏福彩官网",
+          "url": "https://www.jslottery.com"
+        }
+      ]
+    },
+    {
+      "name": "浙江",
+      "official": [
+        {
+          "name": "浙江福彩官网",
+          "url": "https://www.zjflcp.com"
+        }
+      ]
+    },
+    {
+      "name": "安徽",
+      "official": [
+        {
+          "name": "安徽福彩官网",
+          "url": "https://www.ahflcp.com.cn"
+        }
+      ]
+    },
+    {
+      "name": "福建",
+      "official": [
+        {
+          "name": "福建福彩官网",
+          "url": "https://www.fjcp.cn/"
+        }
+      ]
+    },
+    {
+      "name": "江西",
+      "official": [
+        {
+          "name": "江西福彩官网",
+          "url": "https://www.jxfczx.cn/"
+        }
+      ]
+    },
+    {
+      "name": "山东",
+      "official": [
+        {
+          "name": "山东福彩官网",
+          "url": "https://www.sdcp.cn/"
+        }
+      ]
+    },
+    {
+      "name": "河南",
+      "official": [
+        {
+          "name": "河南福彩官网",
+          "url": "http://www.henanfucai.com/"
+        }
+      ]
+    },
+    {
+      "name": "湖北",
+      "official": [
+        {
+          "name": "湖北福彩官网",
+          "url": "https://www.hbfcw.cn/"
+        }
+      ]
+    },
+    {
+      "name": "湖南",
+      "official": [
+        {
+          "name": "湖南福彩官网",
+          "url": "http://mzt.hunan.gov.cn/mzt/fc/index.html"
+        }
+      ]
+    },
+    {
+      "name": "广东",
+      "official": [
+        {
+          "name": "广东福彩官网",
+          "url": "http://www.gdfc.org.cn/"
+        }
+      ]
+    },
+    {
+      "name": "广西",
+      "official": [
+        {
+          "name": "广西福彩官网",
+          "url": "https://www.gxcaipiao.com.cn/"
+        }
+      ]
+    },
+    {
+      "name": "海南",
+      "official": [
+        {
+          "name": "海南福彩官网",
+          "url": "https://www.hainancp.com/"
+        }
+      ]
+    },
+    {
+      "name": "重庆",
+      "official": [
+        {
+          "name": "重庆福彩官网",
+          "url": "http://www.cqcp.net/"
+        }
+      ]
+    },
+    {
+      "name": "四川",
+      "official": [
+        {
+          "name": "四川福彩官网",
+          "url": "https://www.scflcp.com.cn"
+        }
+      ]
+    },
+    {
+      "name": "贵州",
+      "official": [
+        {
+          "name": "贵州福彩官网",
+          "url": "https://www.gzfucai.cn"
+        }
+      ]
+    },
+    {
+      "name": "云南",
+      "official": [
+        {
+          "name": "云南福彩官网",
+          "url": "http://www.ynflcp.cn"
+        }
+      ]
+    },
+    {
+      "name": "西藏",
+      "official": [
+        {
+          "name": "西藏福彩官网",
+          "url": "https://www.xzflcp.com"
+        }
+      ]
+    },
+    {
+      "name": "陕西",
+      "official": [
+        {
+          "name": "陕西福彩官网",
+          "url": "https://www.sxlotto.com.cn/"
+        }
+      ]
+    },
+    {
+      "name": "甘肃",
+      "official": [
+        {
+          "name": "甘肃福彩官网",
+          "url": "https://www.gsflcp.com"
+        }
+      ]
+    },
+    {
+      "name": "青海",
+      "official": [
+        {
+          "name": "青海福彩官网",
+          "url": "https://www.qhflcp.cn"
+        }
+      ]
+    },
+    {
+      "name": "宁夏",
+      "official": [
+        {
+          "name": "宁夏福彩官网",
+          "url": "https://www.nxflcp.com"
+        }
+      ]
+    },
+    {
+      "name": "新疆",
+      "official": [
+        {
+          "name": "新疆福彩官网",
+          "url": "https://www.xjflcp.cn/"
+        }
+      ]
+    }
+  ]
+}

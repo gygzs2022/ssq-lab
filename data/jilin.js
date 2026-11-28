@@ -1,13 +1,16 @@
 /* 本文件由 scripts/fetch_jilin.mjs 自动生成/维护，请勿手工编辑；数据来源与核实说明见 reports/jilin-policy.md */
 window.__JL__ = {
-  "updatedAt": "2026-11-28T20:38:18.210Z",
-  "region": "吉林省",
+  "updatedAt": "2026-11-28T20:52:34.876Z",
+  "region": "吉林",
+  "monitoredRegion": "吉林",
   "monitoring": {
     "enabled": true,
     "interval": "每日",
+    "region": "吉林",
+    "regionConfigFile": "config/regions.json",
     "status": "partial",
-    "lastCheck": "2026-11-28T20:38:18.210Z",
-    "checkedAt": "2026-11-28T20:38:18.210Z",
+    "lastCheck": "2026-11-28T20:52:34.876Z",
+    "checkedAt": "2026-11-28T20:52:34.876Z",
     "okSources": 5,
     "totalSources": 6,
     "editable": true,
@@ -21,7 +24,7 @@ window.__JL__ = {
         "url": "https://mzt.jl.gov.cn/xxgk_2643/tzgg/",
         "type": "官方公告",
         "status": "ok",
-        "lastCheck": "2026-11-28T20:38:18.333Z",
+        "lastCheck": "2026-11-28T20:52:34.902Z",
         "httpStatus": 200,
         "itemCount": 1,
         "error": "",
@@ -34,7 +37,7 @@ window.__JL__ = {
         "url": "https://czt.jl.gov.cn/xwfb/tzgg/",
         "type": "官方公告",
         "status": "ok",
-        "lastCheck": "2026-11-28T20:38:22.248Z",
+        "lastCheck": "2026-11-28T20:52:38.651Z",
         "httpStatus": 200,
         "itemCount": 6,
         "error": "",
@@ -47,7 +50,7 @@ window.__JL__ = {
         "url": "https://www.cwl.gov.cn/fcgy/gyjxm/",
         "type": "政策法规",
         "status": "ok",
-        "lastCheck": "2026-11-28T20:38:25.210Z",
+        "lastCheck": "2026-11-28T20:52:42.330Z",
         "httpStatus": 200,
         "itemCount": 40,
         "error": "",
@@ -60,7 +63,7 @@ window.__JL__ = {
         "url": "https://www.cwl.gov.cn/zcfg/czb/",
         "type": "政策法规",
         "status": "ok",
-        "lastCheck": "2026-11-28T20:38:26.208Z",
+        "lastCheck": "2026-11-28T20:52:43.276Z",
         "httpStatus": 200,
         "itemCount": 10,
         "error": "",
@@ -73,7 +76,7 @@ window.__JL__ = {
         "url": "https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=ssq&issueCount=5",
         "type": "开奖数据",
         "status": "ok",
-        "lastCheck": "2026-11-28T20:38:26.945Z",
+        "lastCheck": "2026-11-28T20:52:44.012Z",
         "httpStatus": 200,
         "itemCount": 5,
         "error": "",
@@ -86,12 +89,291 @@ window.__JL__ = {
         "url": "https://www.jlfc.com.cn/",
         "type": "省级福彩官网",
         "status": "failed",
-        "lastCheck": "2026-11-28T20:38:27.721Z",
+        "lastCheck": "2026-11-28T20:52:44.799Z",
         "httpStatus": null,
         "itemCount": 0,
         "error": "https://www.jlfc.com.cn/ -> fetch failed",
         "dns": "175.19.190.69",
         "note": "吉林省福利彩票发行管理中心官方网站；如需换成其他省级福彩官网，改这里的 name/url 即可（或用 JILIN_SOURCE_URLS 环境变量）｜本次抓取失败：https://www.jlfc.com.cn/ -> fetch failed（DNS 可解析）"
+      }
+    ]
+  },
+  "regionConfig": {
+    "monitored": "吉林",
+    "defaultRegion": "吉林",
+    "autoDetect": true,
+    "regions": [
+      {
+        "name": "北京",
+        "official": []
+      },
+      {
+        "name": "天津",
+        "official": [
+          {
+            "name": "天津福彩官网",
+            "url": "https://www.tjflcpw.com/"
+          }
+        ]
+      },
+      {
+        "name": "河北",
+        "official": [
+          {
+            "name": "河北福彩官网",
+            "url": "https://www.yzfcw.com/"
+          }
+        ]
+      },
+      {
+        "name": "山西",
+        "official": []
+      },
+      {
+        "name": "内蒙古",
+        "official": []
+      },
+      {
+        "name": "辽宁",
+        "official": [
+          {
+            "name": "辽宁福彩官网",
+            "url": "https://www.lnlotto.com/"
+          }
+        ]
+      },
+      {
+        "name": "吉林",
+        "official": [
+          {
+            "name": "吉林福彩官网",
+            "url": "https://www.jlfc.com.cn/"
+          },
+          {
+            "name": "吉林省民政厅",
+            "url": "https://mzt.jl.gov.cn/xxgk_2643/tzgg/"
+          },
+          {
+            "name": "吉林省财政厅",
+            "url": "https://czt.jl.gov.cn/xwfb/tzgg/"
+          }
+        ]
+      },
+      {
+        "name": "黑龙江",
+        "official": [
+          {
+            "name": "黑龙江福彩官网",
+            "url": "https://www.lottost.cn/"
+          }
+        ]
+      },
+      {
+        "name": "上海",
+        "official": [
+          {
+            "name": "上海福彩官网",
+            "url": "https://www.swlc.net.cn/"
+          }
+        ]
+      },
+      {
+        "name": "江苏",
+        "official": [
+          {
+            "name": "江苏福彩官网",
+            "url": "https://www.jslottery.com/"
+          }
+        ]
+      },
+      {
+        "name": "浙江",
+        "official": [
+          {
+            "name": "浙江福彩官网",
+            "url": "https://www.zjflcp.com/"
+          }
+        ]
+      },
+      {
+        "name": "安徽",
+        "official": [
+          {
+            "name": "安徽福彩官网",
+            "url": "https://www.ahflcp.com.cn/"
+          }
+        ]
+      },
+      {
+        "name": "福建",
+        "official": [
+          {
+            "name": "福建福彩官网",
+            "url": "https://www.fjcp.cn/"
+          }
+        ]
+      },
+      {
+        "name": "江西",
+        "official": [
+          {
+            "name": "江西福彩官网",
+            "url": "https://www.jxfczx.cn/"
+          }
+        ]
+      },
+      {
+        "name": "山东",
+        "official": [
+          {
+            "name": "山东福彩官网",
+            "url": "https://www.sdcp.cn/"
+          }
+        ]
+      },
+      {
+        "name": "河南",
+        "official": [
+          {
+            "name": "河南福彩官网",
+            "url": "http://www.henanfucai.com/"
+          }
+        ]
+      },
+      {
+        "name": "湖北",
+        "official": [
+          {
+            "name": "湖北福彩官网",
+            "url": "https://www.hbfcw.cn/"
+          }
+        ]
+      },
+      {
+        "name": "湖南",
+        "official": [
+          {
+            "name": "湖南福彩官网",
+            "url": "http://mzt.hunan.gov.cn/mzt/fc/index.html"
+          }
+        ]
+      },
+      {
+        "name": "广东",
+        "official": [
+          {
+            "name": "广东福彩官网",
+            "url": "http://www.gdfc.org.cn/"
+          }
+        ]
+      },
+      {
+        "name": "广西",
+        "official": [
+          {
+            "name": "广西福彩官网",
+            "url": "https://www.gxcaipiao.com.cn/"
+          }
+        ]
+      },
+      {
+        "name": "海南",
+        "official": [
+          {
+            "name": "海南福彩官网",
+            "url": "https://www.hainancp.com/"
+          }
+        ]
+      },
+      {
+        "name": "重庆",
+        "official": [
+          {
+            "name": "重庆福彩官网",
+            "url": "http://www.cqcp.net/"
+          }
+        ]
+      },
+      {
+        "name": "四川",
+        "official": [
+          {
+            "name": "四川福彩官网",
+            "url": "https://www.scflcp.com.cn/"
+          }
+        ]
+      },
+      {
+        "name": "贵州",
+        "official": [
+          {
+            "name": "贵州福彩官网",
+            "url": "https://www.gzfucai.cn/"
+          }
+        ]
+      },
+      {
+        "name": "云南",
+        "official": [
+          {
+            "name": "云南福彩官网",
+            "url": "http://www.ynflcp.cn/"
+          }
+        ]
+      },
+      {
+        "name": "西藏",
+        "official": [
+          {
+            "name": "西藏福彩官网",
+            "url": "https://www.xzflcp.com/"
+          }
+        ]
+      },
+      {
+        "name": "陕西",
+        "official": [
+          {
+            "name": "陕西福彩官网",
+            "url": "https://www.sxlotto.com.cn/"
+          }
+        ]
+      },
+      {
+        "name": "甘肃",
+        "official": [
+          {
+            "name": "甘肃福彩官网",
+            "url": "https://www.gsflcp.com/"
+          }
+        ]
+      },
+      {
+        "name": "青海",
+        "official": [
+          {
+            "name": "青海福彩官网",
+            "url": "https://www.qhflcp.cn/"
+          }
+        ]
+      },
+      {
+        "name": "宁夏",
+        "official": [
+          {
+            "name": "宁夏福彩官网",
+            "url": "https://www.nxflcp.com/"
+          }
+        ]
+      },
+      {
+        "name": "新疆",
+        "official": [
+          {
+            "name": "新疆福彩官网",
+            "url": "https://www.xjflcp.cn/"
+          }
+        ]
       }
     ]
   },
@@ -630,6 +912,1832 @@ window.__JL__ = {
     "totalCount": 294,
     "issuesWithWin": 218,
     "jilinSharePct": 1.389,
+    "byProvince": {
+      "河北": {
+        "name": "河北",
+        "totalCount": 875,
+        "issuesWithWin": 558,
+        "count30d": 3,
+        "sharePct": 4.135,
+        "recent": [
+          {
+            "issue": "2026132",
+            "date": "2026-11-17",
+            "n": 1,
+            "amount": 6848394
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 1,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026127",
+            "date": "2026-11-05",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026122",
+            "date": "2026-10-25",
+            "n": 2,
+            "amount": 6823202
+          },
+          {
+            "issue": "2026116",
+            "date": "2026-10-11",
+            "n": 1,
+            "amount": 8754806
+          },
+          {
+            "issue": "2026115",
+            "date": "2026-10-08",
+            "n": 1,
+            "amount": 6031127
+          },
+          {
+            "issue": "2026114",
+            "date": "2026-10-06",
+            "n": 1,
+            "amount": 5775578
+          },
+          {
+            "issue": "2026110",
+            "date": "2026-09-22",
+            "n": 1,
+            "amount": 6654980
+          }
+        ]
+      },
+      "山西": {
+        "name": "山西",
+        "totalCount": 476,
+        "issuesWithWin": 265,
+        "count30d": 8,
+        "sharePct": 2.25,
+        "recent": [
+          {
+            "issue": "2026135",
+            "date": "2026-11-24",
+            "n": 1,
+            "amount": 6629354
+          },
+          {
+            "issue": "2026133",
+            "date": "2026-11-19",
+            "n": 1,
+            "amount": 5882352
+          },
+          {
+            "issue": "2026130",
+            "date": "2026-11-12",
+            "n": 1,
+            "amount": 7754218
+          },
+          {
+            "issue": "2026125",
+            "date": "2026-11-01",
+            "n": 5,
+            "amount": 6100438
+          },
+          {
+            "issue": "2026117",
+            "date": "2026-10-13",
+            "n": 1,
+            "amount": 6640325
+          },
+          {
+            "issue": "2026113",
+            "date": "2026-09-29",
+            "n": 1,
+            "amount": 6845689
+          },
+          {
+            "issue": "2026092",
+            "date": "2026-08-11",
+            "n": 6,
+            "amount": 6466298
+          },
+          {
+            "issue": "2026082",
+            "date": "2026-07-19",
+            "n": 1,
+            "amount": 7104774
+          }
+        ]
+      },
+      "上海": {
+        "name": "上海",
+        "totalCount": 826,
+        "issuesWithWin": 500,
+        "count30d": 1,
+        "sharePct": 3.904,
+        "recent": [
+          {
+            "issue": "2026127",
+            "date": "2026-11-05",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026122",
+            "date": "2026-10-25",
+            "n": 1,
+            "amount": 6823202
+          },
+          {
+            "issue": "2026121",
+            "date": "2026-10-22",
+            "n": 2,
+            "amount": 8113808
+          },
+          {
+            "issue": "2026120",
+            "date": "2026-10-20",
+            "n": 1,
+            "amount": 7232345
+          },
+          {
+            "issue": "2026118",
+            "date": "2026-10-15",
+            "n": 1,
+            "amount": 8783740
+          },
+          {
+            "issue": "2026116",
+            "date": "2026-10-11",
+            "n": 1,
+            "amount": 8754806
+          },
+          {
+            "issue": "2026115",
+            "date": "2026-10-08",
+            "n": 6,
+            "amount": 6031127
+          },
+          {
+            "issue": "2026112",
+            "date": "2026-09-27",
+            "n": 1,
+            "amount": 7218903
+          }
+        ]
+      },
+      "江苏": {
+        "name": "江苏",
+        "totalCount": 1279,
+        "issuesWithWin": 730,
+        "count30d": 5,
+        "sharePct": 6.044,
+        "recent": [
+          {
+            "issue": "2026136",
+            "date": "2026-11-26",
+            "n": 1,
+            "amount": 7654058
+          },
+          {
+            "issue": "2026134",
+            "date": "2026-11-22",
+            "n": 1,
+            "amount": 6115183
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 2,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026124",
+            "date": "2026-10-29",
+            "n": 1,
+            "amount": 6656899
+          },
+          {
+            "issue": "2026117",
+            "date": "2026-10-13",
+            "n": 2,
+            "amount": 6640325
+          },
+          {
+            "issue": "2026114",
+            "date": "2026-10-06",
+            "n": 1,
+            "amount": 5775578
+          },
+          {
+            "issue": "2026110",
+            "date": "2026-09-22",
+            "n": 2,
+            "amount": 6654980
+          },
+          {
+            "issue": "2026104",
+            "date": "2026-09-08",
+            "n": 1,
+            "amount": 6596605
+          }
+        ]
+      },
+      "浙江": {
+        "name": "浙江",
+        "totalCount": 1763,
+        "issuesWithWin": 930,
+        "count30d": 7,
+        "sharePct": 8.332,
+        "recent": [
+          {
+            "issue": "2026136",
+            "date": "2026-11-26",
+            "n": 1,
+            "amount": 7654058
+          },
+          {
+            "issue": "2026135",
+            "date": "2026-11-24",
+            "n": 2,
+            "amount": 6629354
+          },
+          {
+            "issue": "2026133",
+            "date": "2026-11-19",
+            "n": 1,
+            "amount": 5882352
+          },
+          {
+            "issue": "2026130",
+            "date": "2026-11-12",
+            "n": 2,
+            "amount": 7754218
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 1,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026118",
+            "date": "2026-10-15",
+            "n": 1,
+            "amount": 8783740
+          },
+          {
+            "issue": "2026113",
+            "date": "2026-09-29",
+            "n": 2,
+            "amount": 6845689
+          },
+          {
+            "issue": "2026112",
+            "date": "2026-09-27",
+            "n": 1,
+            "amount": 7218903
+          }
+        ]
+      },
+      "山东": {
+        "name": "山东",
+        "totalCount": 1249,
+        "issuesWithWin": 757,
+        "count30d": 17,
+        "sharePct": 5.903,
+        "recent": [
+          {
+            "issue": "2026135",
+            "date": "2026-11-24",
+            "n": 2,
+            "amount": 6629354
+          },
+          {
+            "issue": "2026133",
+            "date": "2026-11-19",
+            "n": 1,
+            "amount": 5882352
+          },
+          {
+            "issue": "2026132",
+            "date": "2026-11-17",
+            "n": 2,
+            "amount": 6848394
+          },
+          {
+            "issue": "2026130",
+            "date": "2026-11-12",
+            "n": 2,
+            "amount": 7754218
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 7,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026125",
+            "date": "2026-11-01",
+            "n": 1,
+            "amount": 6100438
+          },
+          {
+            "issue": "2026124",
+            "date": "2026-10-29",
+            "n": 2,
+            "amount": 6656899
+          },
+          {
+            "issue": "2026117",
+            "date": "2026-10-13",
+            "n": 2,
+            "amount": 6640325
+          }
+        ]
+      },
+      "湖南": {
+        "name": "湖南",
+        "totalCount": 757,
+        "issuesWithWin": 487,
+        "count30d": 4,
+        "sharePct": 3.578,
+        "recent": [
+          {
+            "issue": "2026135",
+            "date": "2026-11-24",
+            "n": 1,
+            "amount": 6629354
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 2,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026123",
+            "date": "2026-10-27",
+            "n": 1,
+            "amount": 8447916
+          },
+          {
+            "issue": "2026119",
+            "date": "2026-10-18",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026108",
+            "date": "2026-09-17",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026106",
+            "date": "2026-09-13",
+            "n": 1,
+            "amount": 8953611
+          },
+          {
+            "issue": "2026103",
+            "date": "2026-09-06",
+            "n": 1,
+            "amount": 8013753
+          },
+          {
+            "issue": "2026099",
+            "date": "2026-08-27",
+            "n": 1,
+            "amount": 10000000
+          }
+        ]
+      },
+      "广东": {
+        "name": "广东",
+        "totalCount": 2121,
+        "issuesWithWin": 972,
+        "count30d": 10,
+        "sharePct": 10.024,
+        "recent": [
+          {
+            "issue": "2026135",
+            "date": "2026-11-24",
+            "n": 2,
+            "amount": 6629354
+          },
+          {
+            "issue": "2026134",
+            "date": "2026-11-22",
+            "n": 1,
+            "amount": 6115183
+          },
+          {
+            "issue": "2026131",
+            "date": "2026-11-15",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 1,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026126",
+            "date": "2026-11-03",
+            "n": 1,
+            "amount": 9014860
+          },
+          {
+            "issue": "2026125",
+            "date": "2026-11-01",
+            "n": 3,
+            "amount": 6100438
+          },
+          {
+            "issue": "2026124",
+            "date": "2026-10-29",
+            "n": 1,
+            "amount": 6656899
+          },
+          {
+            "issue": "2026118",
+            "date": "2026-10-15",
+            "n": 1,
+            "amount": 8783740
+          }
+        ]
+      },
+      "广西": {
+        "name": "广西",
+        "totalCount": 732,
+        "issuesWithWin": 408,
+        "count30d": 8,
+        "sharePct": 3.459,
+        "recent": [
+          {
+            "issue": "2026133",
+            "date": "2026-11-19",
+            "n": 1,
+            "amount": 5882352
+          },
+          {
+            "issue": "2026131",
+            "date": "2026-11-15",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026130",
+            "date": "2026-11-12",
+            "n": 2,
+            "amount": 7754218
+          },
+          {
+            "issue": "2026125",
+            "date": "2026-11-01",
+            "n": 2,
+            "amount": 6100438
+          },
+          {
+            "issue": "2026124",
+            "date": "2026-10-29",
+            "n": 2,
+            "amount": 6656899
+          },
+          {
+            "issue": "2026117",
+            "date": "2026-10-13",
+            "n": 2,
+            "amount": 6640325
+          },
+          {
+            "issue": "2026115",
+            "date": "2026-10-08",
+            "n": 1,
+            "amount": 6031127
+          },
+          {
+            "issue": "2026096",
+            "date": "2026-08-20",
+            "n": 1,
+            "amount": 8348282
+          }
+        ]
+      },
+      "四川": {
+        "name": "四川",
+        "totalCount": 1057,
+        "issuesWithWin": 644,
+        "count30d": 16,
+        "sharePct": 4.995,
+        "recent": [
+          {
+            "issue": "2026134",
+            "date": "2026-11-22",
+            "n": 1,
+            "amount": 6115183
+          },
+          {
+            "issue": "2026133",
+            "date": "2026-11-19",
+            "n": 1,
+            "amount": 5882352
+          },
+          {
+            "issue": "2026130",
+            "date": "2026-11-12",
+            "n": 1,
+            "amount": 7754218
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 10,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026125",
+            "date": "2026-11-01",
+            "n": 2,
+            "amount": 6100438
+          },
+          {
+            "issue": "2026124",
+            "date": "2026-10-29",
+            "n": 1,
+            "amount": 6656899
+          },
+          {
+            "issue": "2026121",
+            "date": "2026-10-22",
+            "n": 1,
+            "amount": 8113808
+          },
+          {
+            "issue": "2026117",
+            "date": "2026-10-13",
+            "n": 1,
+            "amount": 6640325
+          }
+        ]
+      },
+      "云南": {
+        "name": "云南",
+        "totalCount": 865,
+        "issuesWithWin": 521,
+        "count30d": 8,
+        "sharePct": 4.088,
+        "recent": [
+          {
+            "issue": "2026136",
+            "date": "2026-11-26",
+            "n": 3,
+            "amount": 7654058
+          },
+          {
+            "issue": "2026134",
+            "date": "2026-11-22",
+            "n": 2,
+            "amount": 6115183
+          },
+          {
+            "issue": "2026132",
+            "date": "2026-11-17",
+            "n": 1,
+            "amount": 6848394
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 1,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026125",
+            "date": "2026-11-01",
+            "n": 1,
+            "amount": 6100438
+          },
+          {
+            "issue": "2026114",
+            "date": "2026-10-06",
+            "n": 1,
+            "amount": 5775578
+          },
+          {
+            "issue": "2026110",
+            "date": "2026-09-22",
+            "n": 5,
+            "amount": 6654980
+          },
+          {
+            "issue": "2026098",
+            "date": "2026-08-25",
+            "n": 1,
+            "amount": 6866583
+          }
+        ]
+      },
+      "辽宁": {
+        "name": "辽宁",
+        "totalCount": 782,
+        "issuesWithWin": 530,
+        "count30d": 4,
+        "sharePct": 3.696,
+        "recent": [
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 2,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026126",
+            "date": "2026-11-03",
+            "n": 1,
+            "amount": 9014860
+          },
+          {
+            "issue": "2026123",
+            "date": "2026-10-27",
+            "n": 1,
+            "amount": 8447916
+          },
+          {
+            "issue": "2026121",
+            "date": "2026-10-22",
+            "n": 1,
+            "amount": 8113808
+          },
+          {
+            "issue": "2026113",
+            "date": "2026-09-29",
+            "n": 1,
+            "amount": 6845689
+          },
+          {
+            "issue": "2026112",
+            "date": "2026-09-27",
+            "n": 1,
+            "amount": 7218903
+          },
+          {
+            "issue": "2026100",
+            "date": "2026-08-30",
+            "n": 2,
+            "amount": 2500000
+          },
+          {
+            "issue": "2026093",
+            "date": "2026-08-13",
+            "n": 2,
+            "amount": 6581443
+          }
+        ]
+      },
+      "福建": {
+        "name": "福建",
+        "totalCount": 735,
+        "issuesWithWin": 480,
+        "count30d": 3,
+        "sharePct": 3.474,
+        "recent": [
+          {
+            "issue": "2026134",
+            "date": "2026-11-22",
+            "n": 1,
+            "amount": 6115183
+          },
+          {
+            "issue": "2026128",
+            "date": "2026-11-08",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026123",
+            "date": "2026-10-27",
+            "n": 1,
+            "amount": 8447916
+          },
+          {
+            "issue": "2026116",
+            "date": "2026-10-11",
+            "n": 1,
+            "amount": 8754806
+          },
+          {
+            "issue": "2026113",
+            "date": "2026-09-29",
+            "n": 1,
+            "amount": 6845689
+          },
+          {
+            "issue": "2026111",
+            "date": "2026-09-24",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026110",
+            "date": "2026-09-22",
+            "n": 1,
+            "amount": 6654980
+          },
+          {
+            "issue": "2026098",
+            "date": "2026-08-25",
+            "n": 1,
+            "amount": 6866583
+          }
+        ]
+      },
+      "陕西": {
+        "name": "陕西",
+        "totalCount": 690,
+        "issuesWithWin": 454,
+        "count30d": 12,
+        "sharePct": 3.261,
+        "recent": [
+          {
+            "issue": "2026136",
+            "date": "2026-11-26",
+            "n": 1,
+            "amount": 7654058
+          },
+          {
+            "issue": "2026135",
+            "date": "2026-11-24",
+            "n": 2,
+            "amount": 6629354
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 6,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026128",
+            "date": "2026-11-08",
+            "n": 2,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026123",
+            "date": "2026-10-27",
+            "n": 1,
+            "amount": 8447916
+          },
+          {
+            "issue": "2026110",
+            "date": "2026-09-22",
+            "n": 1,
+            "amount": 6654980
+          },
+          {
+            "issue": "2026107",
+            "date": "2026-09-15",
+            "n": 1,
+            "amount": 6900239
+          },
+          {
+            "issue": "2026104",
+            "date": "2026-09-08",
+            "n": 1,
+            "amount": 6596605
+          }
+        ]
+      },
+      "江西": {
+        "name": "江西",
+        "totalCount": 556,
+        "issuesWithWin": 375,
+        "count30d": 2,
+        "sharePct": 2.628,
+        "recent": [
+          {
+            "issue": "2026133",
+            "date": "2026-11-19",
+            "n": 1,
+            "amount": 5882352
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 1,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026118",
+            "date": "2026-10-15",
+            "n": 1,
+            "amount": 8783740
+          },
+          {
+            "issue": "2026116",
+            "date": "2026-10-11",
+            "n": 1,
+            "amount": 8754806
+          },
+          {
+            "issue": "2026115",
+            "date": "2026-10-08",
+            "n": 1,
+            "amount": 6031127
+          },
+          {
+            "issue": "2026110",
+            "date": "2026-09-22",
+            "n": 1,
+            "amount": 6654980
+          },
+          {
+            "issue": "2026092",
+            "date": "2026-08-11",
+            "n": 1,
+            "amount": 6466298
+          },
+          {
+            "issue": "2026090",
+            "date": "2026-08-06",
+            "n": 1,
+            "amount": 10000000
+          }
+        ]
+      },
+      "湖北": {
+        "name": "湖北",
+        "totalCount": 931,
+        "issuesWithWin": 495,
+        "count30d": 11,
+        "sharePct": 4.4,
+        "recent": [
+          {
+            "issue": "2026133",
+            "date": "2026-11-19",
+            "n": 10,
+            "amount": 5882352
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 1,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026115",
+            "date": "2026-10-08",
+            "n": 1,
+            "amount": 6031127
+          },
+          {
+            "issue": "2026114",
+            "date": "2026-10-06",
+            "n": 1,
+            "amount": 5775578
+          },
+          {
+            "issue": "2026104",
+            "date": "2026-09-08",
+            "n": 2,
+            "amount": 6596605
+          },
+          {
+            "issue": "2026100",
+            "date": "2026-08-30",
+            "n": 20,
+            "amount": 2500000
+          },
+          {
+            "issue": "2026097",
+            "date": "2026-08-23",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026095",
+            "date": "2026-08-18",
+            "n": 1,
+            "amount": 7475143
+          }
+        ]
+      },
+      "青海": {
+        "name": "青海",
+        "totalCount": 92,
+        "issuesWithWin": 79,
+        "count30d": 0,
+        "sharePct": 0.435,
+        "recent": [
+          {
+            "issue": "2026112",
+            "date": "2026-09-27",
+            "n": 1,
+            "amount": 7218903
+          },
+          {
+            "issue": "2026056",
+            "date": "2026-05-19",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2025137",
+            "date": "2025-11-27",
+            "n": 1,
+            "amount": 6227322
+          },
+          {
+            "issue": "2025135",
+            "date": "2025-11-23",
+            "n": 1,
+            "amount": 7811499
+          },
+          {
+            "issue": "2025129",
+            "date": "2025-11-09",
+            "n": 1,
+            "amount": 6390891
+          },
+          {
+            "issue": "2025121",
+            "date": "2025-10-21",
+            "n": 1,
+            "amount": 5876512
+          },
+          {
+            "issue": "2025086",
+            "date": "2025-07-29",
+            "n": 1,
+            "amount": 5994098
+          },
+          {
+            "issue": "2025081",
+            "date": "2025-07-17",
+            "n": 1,
+            "amount": 8415835
+          }
+        ]
+      },
+      "天津": {
+        "name": "天津",
+        "totalCount": 245,
+        "issuesWithWin": 177,
+        "count30d": 1,
+        "sharePct": 1.158,
+        "recent": [
+          {
+            "issue": "2026127",
+            "date": "2026-11-05",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026102",
+            "date": "2026-09-03",
+            "n": 1,
+            "amount": 8286261
+          },
+          {
+            "issue": "2026088",
+            "date": "2026-08-02",
+            "n": 1,
+            "amount": 2941176
+          },
+          {
+            "issue": "2026086",
+            "date": "2026-07-28",
+            "n": 1,
+            "amount": 7501853
+          },
+          {
+            "issue": "2026085",
+            "date": "2026-07-26",
+            "n": 2,
+            "amount": 5882352
+          },
+          {
+            "issue": "2026064",
+            "date": "2026-06-07",
+            "n": 5,
+            "amount": 6021460
+          },
+          {
+            "issue": "2026052",
+            "date": "2026-05-10",
+            "n": 1,
+            "amount": 4166666
+          },
+          {
+            "issue": "2026046",
+            "date": "2026-04-26",
+            "n": 1,
+            "amount": 8506512
+          }
+        ]
+      },
+      "内蒙古": {
+        "name": "内蒙古",
+        "totalCount": 442,
+        "issuesWithWin": 329,
+        "count30d": 1,
+        "sharePct": 2.089,
+        "recent": [
+          {
+            "issue": "2026130",
+            "date": "2026-11-12",
+            "n": 1,
+            "amount": 7754218
+          },
+          {
+            "issue": "2026122",
+            "date": "2026-10-25",
+            "n": 1,
+            "amount": 6823202
+          },
+          {
+            "issue": "2026120",
+            "date": "2026-10-20",
+            "n": 7,
+            "amount": 7232345
+          },
+          {
+            "issue": "2026119",
+            "date": "2026-10-18",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026118",
+            "date": "2026-10-15",
+            "n": 1,
+            "amount": 8783740
+          },
+          {
+            "issue": "2026106",
+            "date": "2026-09-13",
+            "n": 1,
+            "amount": 8953611
+          },
+          {
+            "issue": "2026092",
+            "date": "2026-08-11",
+            "n": 1,
+            "amount": 6466298
+          },
+          {
+            "issue": "2026087",
+            "date": "2026-07-30",
+            "n": 2,
+            "amount": 7296989
+          }
+        ]
+      },
+      "黑龙江": {
+        "name": "黑龙江",
+        "totalCount": 450,
+        "issuesWithWin": 354,
+        "count30d": 1,
+        "sharePct": 2.127,
+        "recent": [
+          {
+            "issue": "2026123",
+            "date": "2026-10-27",
+            "n": 1,
+            "amount": 8447916
+          },
+          {
+            "issue": "2026116",
+            "date": "2026-10-11",
+            "n": 1,
+            "amount": 8754806
+          },
+          {
+            "issue": "2026113",
+            "date": "2026-09-29",
+            "n": 1,
+            "amount": 6845689
+          },
+          {
+            "issue": "2026089",
+            "date": "2026-08-04",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026088",
+            "date": "2026-08-02",
+            "n": 3,
+            "amount": 2941176
+          },
+          {
+            "issue": "2026071",
+            "date": "2026-06-23",
+            "n": 1,
+            "amount": 5867768
+          },
+          {
+            "issue": "2026069",
+            "date": "2026-06-18",
+            "n": 1,
+            "amount": 4545454
+          },
+          {
+            "issue": "2026063",
+            "date": "2026-06-04",
+            "n": 1,
+            "amount": 5000000
+          }
+        ]
+      },
+      "海南": {
+        "name": "海南",
+        "totalCount": 100,
+        "issuesWithWin": 85,
+        "count30d": 0,
+        "sharePct": 0.473,
+        "recent": [
+          {
+            "issue": "2026113",
+            "date": "2026-09-29",
+            "n": 1,
+            "amount": 6845689
+          },
+          {
+            "issue": "2026034",
+            "date": "2026-03-29",
+            "n": 1,
+            "amount": 5653247
+          },
+          {
+            "issue": "2025142",
+            "date": "2025-12-09",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2025134",
+            "date": "2025-11-20",
+            "n": 1,
+            "amount": 6386866
+          },
+          {
+            "issue": "2025042",
+            "date": "2025-04-17",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2024145",
+            "date": "2024-12-17",
+            "n": 1,
+            "amount": 6873666
+          },
+          {
+            "issue": "2024040",
+            "date": "2024-04-11",
+            "n": 1,
+            "amount": 7810178
+          },
+          {
+            "issue": "2023148",
+            "date": "2023-12-24",
+            "n": 1,
+            "amount": 5414501
+          }
+        ]
+      },
+      "深圳": {
+        "name": "深圳",
+        "totalCount": 713,
+        "issuesWithWin": 361,
+        "count30d": 10,
+        "sharePct": 3.37,
+        "recent": [
+          {
+            "issue": "2026134",
+            "date": "2026-11-22",
+            "n": 6,
+            "amount": 6115183
+          },
+          {
+            "issue": "2026133",
+            "date": "2026-11-19",
+            "n": 1,
+            "amount": 5882352
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 2,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026126",
+            "date": "2026-11-03",
+            "n": 1,
+            "amount": 9014860
+          },
+          {
+            "issue": "2026101",
+            "date": "2026-09-01",
+            "n": 2,
+            "amount": 8881916
+          },
+          {
+            "issue": "2026091",
+            "date": "2026-08-09",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026088",
+            "date": "2026-08-02",
+            "n": 1,
+            "amount": 2941176
+          },
+          {
+            "issue": "2026084",
+            "date": "2026-07-23",
+            "n": 2,
+            "amount": 6809591
+          }
+        ]
+      },
+      "宁夏": {
+        "name": "宁夏",
+        "totalCount": 190,
+        "issuesWithWin": 144,
+        "count30d": 4,
+        "sharePct": 0.898,
+        "recent": [
+          {
+            "issue": "2026132",
+            "date": "2026-11-17",
+            "n": 1,
+            "amount": 6848394
+          },
+          {
+            "issue": "2026131",
+            "date": "2026-11-15",
+            "n": 2,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 1,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026122",
+            "date": "2026-10-25",
+            "n": 1,
+            "amount": 6823202
+          },
+          {
+            "issue": "2026114",
+            "date": "2026-10-06",
+            "n": 1,
+            "amount": 5775578
+          },
+          {
+            "issue": "2026107",
+            "date": "2026-09-15",
+            "n": 1,
+            "amount": 6900239
+          },
+          {
+            "issue": "2026104",
+            "date": "2026-09-08",
+            "n": 1,
+            "amount": 6596605
+          },
+          {
+            "issue": "2026087",
+            "date": "2026-07-30",
+            "n": 1,
+            "amount": 7296989
+          }
+        ]
+      },
+      "河南": {
+        "name": "河南",
+        "totalCount": 911,
+        "issuesWithWin": 533,
+        "count30d": 6,
+        "sharePct": 4.305,
+        "recent": [
+          {
+            "issue": "2026132",
+            "date": "2026-11-17",
+            "n": 2,
+            "amount": 6848394
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 2,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026126",
+            "date": "2026-11-03",
+            "n": 2,
+            "amount": 9014860
+          },
+          {
+            "issue": "2026121",
+            "date": "2026-10-22",
+            "n": 1,
+            "amount": 8113808
+          },
+          {
+            "issue": "2026115",
+            "date": "2026-10-08",
+            "n": 2,
+            "amount": 6031127
+          },
+          {
+            "issue": "2026114",
+            "date": "2026-10-06",
+            "n": 1,
+            "amount": 5775578
+          },
+          {
+            "issue": "2026113",
+            "date": "2026-09-29",
+            "n": 1,
+            "amount": 6845689
+          },
+          {
+            "issue": "2026112",
+            "date": "2026-09-27",
+            "n": 1,
+            "amount": 7218903
+          }
+        ]
+      },
+      "新疆": {
+        "name": "新疆",
+        "totalCount": 395,
+        "issuesWithWin": 280,
+        "count30d": 4,
+        "sharePct": 1.867,
+        "recent": [
+          {
+            "issue": "2026134",
+            "date": "2026-11-22",
+            "n": 1,
+            "amount": 6115183
+          },
+          {
+            "issue": "2026132",
+            "date": "2026-11-17",
+            "n": 1,
+            "amount": 6848394
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 2,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026091",
+            "date": "2026-08-09",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026089",
+            "date": "2026-08-04",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026072",
+            "date": "2026-06-25",
+            "n": 2,
+            "amount": 8287457
+          },
+          {
+            "issue": "2026071",
+            "date": "2026-06-23",
+            "n": 1,
+            "amount": 5867768
+          },
+          {
+            "issue": "2026062",
+            "date": "2026-06-02",
+            "n": 1,
+            "amount": 3333333
+          }
+        ]
+      },
+      "吉林": {
+        "name": "吉林",
+        "totalCount": 315,
+        "issuesWithWin": 237,
+        "count30d": 3,
+        "sharePct": 1.489,
+        "recent": [
+          {
+            "issue": "2026135",
+            "date": "2026-11-24",
+            "n": 1,
+            "amount": 6629354
+          },
+          {
+            "issue": "2026132",
+            "date": "2026-11-17",
+            "n": 1,
+            "amount": 6848394
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 1,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026114",
+            "date": "2026-10-06",
+            "n": 1,
+            "amount": 5775578
+          },
+          {
+            "issue": "2026101",
+            "date": "2026-09-01",
+            "n": 1,
+            "amount": 8881916
+          },
+          {
+            "issue": "2026098",
+            "date": "2026-08-25",
+            "n": 2,
+            "amount": 6866583
+          },
+          {
+            "issue": "2026081",
+            "date": "2026-07-16",
+            "n": 1,
+            "amount": 8082773
+          },
+          {
+            "issue": "2026071",
+            "date": "2026-06-23",
+            "n": 1,
+            "amount": 5867768
+          }
+        ]
+      },
+      "甘肃": {
+        "name": "甘肃",
+        "totalCount": 292,
+        "issuesWithWin": 228,
+        "count30d": 1,
+        "sharePct": 1.38,
+        "recent": [
+          {
+            "issue": "2026128",
+            "date": "2026-11-08",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026101",
+            "date": "2026-09-01",
+            "n": 1,
+            "amount": 8881916
+          },
+          {
+            "issue": "2026077",
+            "date": "2026-07-07",
+            "n": 1,
+            "amount": 8516882
+          },
+          {
+            "issue": "2026073",
+            "date": "2026-06-28",
+            "n": 1,
+            "amount": 6111492
+          },
+          {
+            "issue": "2026071",
+            "date": "2026-06-23",
+            "n": 1,
+            "amount": 5867768
+          },
+          {
+            "issue": "2026068",
+            "date": "2026-06-16",
+            "n": 1,
+            "amount": 5649404
+          },
+          {
+            "issue": "2026059",
+            "date": "2026-05-26",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026052",
+            "date": "2026-05-10",
+            "n": 1,
+            "amount": 4166666
+          }
+        ]
+      },
+      "北京": {
+        "name": "北京",
+        "totalCount": 777,
+        "issuesWithWin": 449,
+        "count30d": 3,
+        "sharePct": 3.672,
+        "recent": [
+          {
+            "issue": "2026136",
+            "date": "2026-11-26",
+            "n": 1,
+            "amount": 7654058
+          },
+          {
+            "issue": "2026132",
+            "date": "2026-11-17",
+            "n": 1,
+            "amount": 6848394
+          },
+          {
+            "issue": "2026125",
+            "date": "2026-11-01",
+            "n": 1,
+            "amount": 6100438
+          },
+          {
+            "issue": "2026121",
+            "date": "2026-10-22",
+            "n": 1,
+            "amount": 8113808
+          },
+          {
+            "issue": "2026117",
+            "date": "2026-10-13",
+            "n": 1,
+            "amount": 6640325
+          },
+          {
+            "issue": "2026096",
+            "date": "2026-08-20",
+            "n": 3,
+            "amount": 8348282
+          },
+          {
+            "issue": "2026094",
+            "date": "2026-08-16",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026087",
+            "date": "2026-07-30",
+            "n": 1,
+            "amount": 7296989
+          }
+        ]
+      },
+      "安徽": {
+        "name": "安徽",
+        "totalCount": 863,
+        "issuesWithWin": 525,
+        "count30d": 4,
+        "sharePct": 4.078,
+        "recent": [
+          {
+            "issue": "2026135",
+            "date": "2026-11-24",
+            "n": 2,
+            "amount": 6629354
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 1,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026125",
+            "date": "2026-11-01",
+            "n": 1,
+            "amount": 6100438
+          },
+          {
+            "issue": "2026122",
+            "date": "2026-10-25",
+            "n": 1,
+            "amount": 6823202
+          },
+          {
+            "issue": "2026120",
+            "date": "2026-10-20",
+            "n": 1,
+            "amount": 7232345
+          },
+          {
+            "issue": "2026113",
+            "date": "2026-09-29",
+            "n": 2,
+            "amount": 6845689
+          },
+          {
+            "issue": "2026109",
+            "date": "2026-09-20",
+            "n": 1,
+            "amount": 8207986
+          },
+          {
+            "issue": "2026104",
+            "date": "2026-09-08",
+            "n": 1,
+            "amount": 6596605
+          }
+        ]
+      },
+      "贵州": {
+        "name": "贵州",
+        "totalCount": 568,
+        "issuesWithWin": 306,
+        "count30d": 0,
+        "sharePct": 2.684,
+        "recent": [
+          {
+            "issue": "2026122",
+            "date": "2026-10-25",
+            "n": 1,
+            "amount": 6823202
+          },
+          {
+            "issue": "2026115",
+            "date": "2026-10-08",
+            "n": 1,
+            "amount": 6031127
+          },
+          {
+            "issue": "2026107",
+            "date": "2026-09-15",
+            "n": 1,
+            "amount": 6900239
+          },
+          {
+            "issue": "2026104",
+            "date": "2026-09-08",
+            "n": 1,
+            "amount": 6596605
+          },
+          {
+            "issue": "2026089",
+            "date": "2026-08-04",
+            "n": 1,
+            "amount": 10000000
+          },
+          {
+            "issue": "2026081",
+            "date": "2026-07-16",
+            "n": 1,
+            "amount": 8082773
+          },
+          {
+            "issue": "2026073",
+            "date": "2026-06-28",
+            "n": 1,
+            "amount": 6111492
+          },
+          {
+            "issue": "2026069",
+            "date": "2026-06-18",
+            "n": 1,
+            "amount": 4545454
+          }
+        ]
+      },
+      "重庆": {
+        "name": "重庆",
+        "totalCount": 624,
+        "issuesWithWin": 391,
+        "count30d": 4,
+        "sharePct": 2.949,
+        "recent": [
+          {
+            "issue": "2026132",
+            "date": "2026-11-17",
+            "n": 1,
+            "amount": 6848394
+          },
+          {
+            "issue": "2026129",
+            "date": "2026-11-10",
+            "n": 3,
+            "amount": 2127659
+          },
+          {
+            "issue": "2026114",
+            "date": "2026-10-06",
+            "n": 1,
+            "amount": 5775578
+          },
+          {
+            "issue": "2026106",
+            "date": "2026-09-13",
+            "n": 1,
+            "amount": 8953611
+          },
+          {
+            "issue": "2026095",
+            "date": "2026-08-18",
+            "n": 1,
+            "amount": 7475143
+          },
+          {
+            "issue": "2026085",
+            "date": "2026-07-26",
+            "n": 2,
+            "amount": 5882352
+          },
+          {
+            "issue": "2026049",
+            "date": "2026-05-03",
+            "n": 1,
+            "amount": 6941614
+          },
+          {
+            "issue": "2026041",
+            "date": "2026-04-14",
+            "n": 1,
+            "amount": 5761961
+          }
+        ]
+      },
+      "西藏": {
+        "name": "西藏",
+        "totalCount": 41,
+        "issuesWithWin": 36,
+        "count30d": 1,
+        "sharePct": 0.194,
+        "recent": [
+          {
+            "issue": "2026124",
+            "date": "2026-10-29",
+            "n": 1,
+            "amount": 6656899
+          },
+          {
+            "issue": "2026047",
+            "date": "2026-04-28",
+            "n": 1,
+            "amount": 6564632
+          },
+          {
+            "issue": "2026042",
+            "date": "2026-04-16",
+            "n": 1,
+            "amount": 5706863
+          },
+          {
+            "issue": "2025143",
+            "date": "2025-12-11",
+            "n": 3,
+            "amount": 8038443
+          },
+          {
+            "issue": "2025124",
+            "date": "2025-10-28",
+            "n": 1,
+            "amount": 6708770
+          },
+          {
+            "issue": "2025119",
+            "date": "2025-10-16",
+            "n": 1,
+            "amount": 6119693
+          },
+          {
+            "issue": "2025115",
+            "date": "2025-10-07",
+            "n": 1,
+            "amount": 5465649
+          },
+          {
+            "issue": "2025109",
+            "date": "2025-09-21",
+            "n": 1,
+            "amount": 6182854
+          }
+        ]
+      }
+    },
     "nationalFirstPrizes": 21160,
     "byYear": [
       {

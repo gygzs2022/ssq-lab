@@ -305,7 +305,101 @@ function loadSourceConfig() {
   return active;
 }
 
-const SOURCES = loadSourceConfig();
+/* 1.2 地区配置：config/regions.json（省级官方入口 + 监控地区 + 地区自适应） */
+const REGIONS_CONFIG_FILE = path.join(CONFIG_DIR, "regions.json");
+const NATIONAL_SOURCE_IDS = new Set(["cwl-gyjmx", "cwl-czb", "cwl-ssq-api"]);
+const PROVINCE_SUFFIXES = ["壮族自治区", "回族自治区", "维吾尔自治区", "特别行政区", "自治区", "省", "市"];
+
+function provinceName(raw) {
+  let name = String(raw || "").trim();
+  for (const suf of PROVINCE_SUFFIXES) {
+    if (name.length > suf.length && name.endsWith(suf)) {
+      name = name.slice(0, -suf.length);
+      break;
+    }
+  }
+  return name;
+}
+
+function loadRegionConfig() {
+  let config = null;
+  try {
+    config = JSON.parse(fs.readFileSync(REGIONS_CONFIG_FILE, "utf8"));
+  } catch (err) {
+    if (err && err.code !== "ENOENT") log("[配置] config/regions.json 解析失败，使用内置地区配置：" + err.message);
+  }
+  const raw = config && Array.isArray(config.regions) ? config.regions : [];
+  const regions = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const name = provinceName(item.name);
+    if (!name) continue;
+    const official = [];
+    for (const o of Array.isArray(item.official) ? item.official : []) {
+      const url = normalizeHttpUrl(typeof o === "string" ? o : o && o.url);
+      if (!url) continue;
+      let host = url;
+      try { host = new URL(url).hostname; } catch {}
+      official.push({ name: String((o && o.name) || host), url });
+    }
+    regions.push({ name, official, sources: Array.isArray(item.sources) ? item.sources : [] });
+  }
+  const fallback = { name: "吉林", official: [], sources: [] };
+  const jl = regions.find((r) => r.name === "吉林") || regions[0] || fallback;
+  const monitored = provinceName(process.env.REGION || (config && config.monitored) || jl.name) || jl.name;
+  const def = provinceName((config && config.default) || jl.name) || jl.name;
+  return {
+    monitored,
+    defaultRegion: def,
+    autoDetect: !config || config.autoDetect !== false,
+    geoApi: String((config && config.geoApi) || "http://ip-api.com/json/{ip}?lang=zh-CN&fields=status,country,regionName"),
+    regions: regions.length ? regions : [fallback],
+  };
+}
+
+const REGION_CONFIG = loadRegionConfig();
+const MONITORED_REGION = REGION_CONFIG.regions.find((r) => r.name === REGION_CONFIG.monitored) || null;
+
+/** 抓取源 = 国家级来源 + 监控地区的省级来源；吉林沿用 config/jilin-sources.json 的既有配置能力 */
+function buildSources() {
+  if (!MONITORED_REGION) {
+    log("[地区] 监控地区 " + REGION_CONFIG.monitored + " 不在 config/regions.json 中，沿用内置来源");
+    return loadSourceConfig();
+  }
+  if (REGION_CONFIG.monitored === "吉林") return loadSourceConfig();
+  const out = DEFAULT_SOURCES.filter((s) => NATIONAL_SOURCE_IDS.has(s.id))
+    .map((s) => normalizeSource({}, s))
+    .filter(Boolean);
+  const curated = MONITORED_REGION.sources
+    .filter((s) => s && typeof s === "object")
+    .map((s) => normalizeSource(s, { type: "省级官方", parser: "anchors", keywords: ["福彩", "双色球", "派奖", "公益金", "公告"] }))
+    .filter(Boolean);
+  if (curated.length) {
+    out.push(...curated);
+  } else {
+    for (const o of MONITORED_REGION.official.slice(0, 3)) {
+      const next = normalizeSource(
+        {
+          id: "region-" + sha1(REGION_CONFIG.monitored + "|" + o.url).slice(0, 8),
+          name: o.name,
+          url: o.url,
+          type: "省级官方入口",
+          parser: "anchors",
+          keywords: ["福彩", "双色球", "派奖", "公益金", "公告", "通知"],
+          note: "来自 config/regions.json",
+        },
+        { type: "省级官方入口" }
+      );
+      if (next) out.push(next);
+    }
+  }
+  if (!out.some((s) => !NATIONAL_SOURCE_IDS.has(s.id))) {
+    log("[地区] " + REGION_CONFIG.monitored + " 没有可抓取的省级来源，仅使用国家级来源");
+  }
+  return out;
+}
+
+const SOURCES = buildSources();
 
 /* ------------------------------------------------------------------ */
 /* 2. 抓取 + 解析                                                      */
@@ -728,6 +822,18 @@ const BASE_RULES = {
   ],
 };
 
+function buildRegionRules(region, isMonitoredJilin) {
+  const rules = JSON.parse(JSON.stringify(BASE_RULES));
+  if (isMonitoredJilin) return rules;
+  delete rules.jilinClaim;
+  rules.topPrize = "一等奖中奖者到省级福利彩票发行中心兑奖，具体地址与流程以当地福彩中心公告为准";
+  const official = region && Array.isArray(region.official) ? region.official : [];
+  rules.channels = official
+    .map((o) => ({ name: o.name, url: o.url, note: "该地区官方渠道（来自 config/regions.json）" }))
+    .concat([{ name: "中国福彩网", url: "https://www.cwl.gov.cn/", note: "全国开奖公告、公益金、政策法规" }]);
+  return rules;
+}
+
 const BASE_ALERTS = [
   {
     date: "2026-11-11",
@@ -759,6 +865,49 @@ const BASE_ALERTS = [
 /* 4. 本地一等奖统计                                                   */
 /* ------------------------------------------------------------------ */
 
+/** 全国各省一等奖分布：从 history.json 的 provinces 字段解析，供地区自适应展示 */
+function buildByProvince(covered, nationalFirstPrizes, latestDate) {
+  const map = new Map();
+  for (const d of covered) {
+    const text = String(d.provinces || "");
+    if (!text) continue;
+    const lvl1 = (d.prizes || []).find((p) => p && p.lvl === 1);
+    const amount = lvl1 && typeof lvl1.money === "number" ? lvl1.money : null;
+    const re = /([\u4e00-\u9fa5]{2,6}?)(\d+)注/g;
+    let m;
+    while ((m = re.exec(text))) {
+      const name = provinceName(m[1]);
+      const n = Number(m[2]);
+      if (!name || !Number.isFinite(n) || n <= 0) continue;
+      const cur = map.get(name) || { name, totalCount: 0, issuesWithWin: 0, wins: [] };
+      cur.totalCount += n;
+      cur.issuesWithWin += 1;
+      cur.wins.push({ issue: String(d.issue), date: String(d.date), n, amount });
+      map.set(name, cur);
+    }
+  }
+  const cutoff = latestDate ? new Date(latestDate + "T00:00:00Z").getTime() - 30 * 86400000 : 0;
+  const out = {};
+  for (const [name, v] of map) {
+    v.wins.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : Number(a.issue) - Number(b.issue)));
+    let count30d = 0;
+    if (cutoff) {
+      for (const w of v.wins) {
+        if (new Date(w.date + "T00:00:00Z").getTime() >= cutoff) count30d += w.n;
+      }
+    }
+    out[name] = {
+      name,
+      totalCount: v.totalCount,
+      issuesWithWin: v.issuesWithWin,
+      count30d,
+      sharePct: nationalFirstPrizes > 0 ? Number(((v.totalCount / nationalFirstPrizes) * 100).toFixed(3)) : 0,
+      recent: v.wins.slice(-8).reverse(),
+    };
+  }
+  return out;
+}
+
 function computeLocalWins() {
   const raw = fs.readFileSync(HISTORY_FILE, "utf8");
   const data = JSON.parse(raw);
@@ -775,7 +924,7 @@ function computeLocalWins() {
   for (const d of covered) {
     const lvl1 = (d.prizes || []).find((p) => p && p.lvl === 1);
     totalFirstPrizes += lvl1 && typeof lvl1.wins === "number" ? lvl1.wins : 0;
-    const m = /吉林(\d+)注/.exec(String(d.provinces || ""));
+    const m = new RegExp(REGION_CONFIG.monitored + "(\\d+)注").exec(String(d.provinces || ""));
     if (!m) continue;
     const n = Number(m[1]);
     if (!Number.isFinite(n) || n <= 0) continue;
@@ -805,6 +954,7 @@ function computeLocalWins() {
     totalCount,
     issuesWithWin,
     jilinSharePct: sharePct,
+    byProvince: buildByProvince(covered, totalFirstPrizes, latestDate),
     nationalFirstPrizes: totalFirstPrizes,
     byYear: [...byYearMap.values()].sort((a, b) => (a.year < b.year ? -1 : 1)),
     recent: wins.slice(-12).reverse(),
@@ -853,7 +1003,7 @@ function readExistingData() {
 
 function validateData(data) {
   if (!data || typeof data !== "object") throw new Error("__JL__ 为空");
-  if (data.region !== "吉林省") throw new Error("region 字段异常");
+  if (!data.region || typeof data.region !== "string") throw new Error("region 字段异常");
   if (!data.monitoring || !Array.isArray(data.monitoring.sources)) throw new Error("monitoring.sources 缺失");
   if (!Array.isArray(data.policies) || data.policies.length === 0) throw new Error("policies 为空");
   if (!data.welfare || !Array.isArray(data.welfare.allocations)) throw new Error("welfare.allocations 缺失");
@@ -1141,7 +1291,7 @@ async function main() {
     const prevMax = state.lastSsqIssue || null;
     const winIssues = new Set(Array.isArray(state.winIssues) ? state.winIssues : []);
     for (const it of issues) {
-      const m = /吉林(\d+)注/.exec(it.content);
+      const m = new RegExp(REGION_CONFIG.monitored + "(\\d+)注").exec(it.content);
       if (!m) continue;
       winIssues.add(it.issue);
       const isNewIssue = prevMax ? it.issue > prevMax : false;
@@ -1149,8 +1299,8 @@ async function main() {
         pushAlert(alerts, {
           date: isValidDate(it.date) ? it.date : today,
           level: "success",
-          title: "双色球" + it.issue + "期 吉林中出" + m[1] + "注一等奖",
-          content: "开奖日期 " + it.date + "；吉林省一等奖 " + m[1] + " 注。来源：中国福彩网开奖公告 " + it.url,
+          title: "双色球" + it.issue + "期 " + REGION_CONFIG.monitored + "中出" + m[1] + "注一等奖",
+          content: "开奖日期 " + it.date + "；" + REGION_CONFIG.monitored + "一等奖 " + m[1] + " 注。来源：中国福彩网开奖公告 " + it.url,
         });
       }
     }
@@ -1184,6 +1334,8 @@ async function main() {
   const monitoring = {
     enabled: true,
     interval: "每日",
+    region: REGION_CONFIG.monitored,
+    regionConfigFile: "config/regions.json",
     status: overall,
     lastCheck: startedAt,
     checkedAt: startedAt,
@@ -1224,6 +1376,8 @@ async function main() {
       okSources: okCount,
       totalSources: total,
       editable: true,
+      region: REGION_CONFIG.monitored,
+      regionConfigFile: "config/regions.json",
       configFile: "config/jilin-sources.json",
       usingConfig: fs.existsSync(SOURCES_CONFIG_FILE),
       envOverride: Boolean(process.env.JILIN_SOURCE_URLS),
@@ -1231,16 +1385,45 @@ async function main() {
       sources: monitoring.sources,
     });
     if (localWins && typeof localWins.totalCount === "number") data.localWins = localWins;
+    data.region = REGION_CONFIG.monitored;
+    data.monitoredRegion = REGION_CONFIG.monitored;
+    data.regionConfig = {
+      monitored: REGION_CONFIG.monitored,
+      defaultRegion: REGION_CONFIG.defaultRegion,
+      autoDetect: REGION_CONFIG.autoDetect,
+      regions: REGION_CONFIG.regions.map((r) => ({ name: r.name, official: r.official })),
+    };
     log("[degraded] 全部来源抓取失败：保留旧 data/jilin.js 内容，仅更新 lastCheck/status。");
   } else {
+    const isMonitoredJilin = REGION_CONFIG.monitored === "吉林";
+    const regionPolicies = isMonitoredJilin
+      ? BASE_POLICIES.concat(autoPolicies)
+      : BASE_POLICIES.filter((p) => p && p.level !== "省级").concat(autoPolicies);
+    const regionWelfare = isMonitoredJilin
+      ? BASE_WELFARE
+      : {
+          fundSummary:
+            "公益金明细目前仅内置吉林省数据；" + REGION_CONFIG.monitored +
+            " 的公益金公告可在其省级财政厅 / 民政厅官网查阅，或在 config/regions.json 中补充 official 入口后自行核对。",
+          fundraising: [],
+          allocations: [],
+          projects: [],
+        };
     data = {
       updatedAt: startedAt,
-      region: "吉林省",
+      region: REGION_CONFIG.monitored,
+      monitoredRegion: REGION_CONFIG.monitored,
       monitoring,
-      policies: BASE_POLICIES.concat(autoPolicies),
-      welfare: BASE_WELFARE,
+      regionConfig: {
+        monitored: REGION_CONFIG.monitored,
+        defaultRegion: REGION_CONFIG.defaultRegion,
+        autoDetect: REGION_CONFIG.autoDetect,
+        regions: REGION_CONFIG.regions.map((r) => ({ name: r.name, official: r.official })),
+      },
+      policies: regionPolicies,
+      welfare: regionWelfare,
       localWins,
-      rules: BASE_RULES,
+      rules: buildRegionRules(MONITORED_REGION, isMonitoredJilin),
       alerts: finalizeAlerts(alerts),
     };
   }

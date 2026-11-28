@@ -1673,3 +1673,24 @@ section[hidden]{display:none!important}
 .ledger-toolbar-right{margin-left:auto}
 .ledger-tip{margin:.7rem 0 0;font-size:.76rem}
 .ledger-table td.nowrap,th.nowrap{white-space:nowrap}
+
+/* ===== 吉林专区 · 访问地区（按 IP 自动识别） ===== */
+.jl-region-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.15rem 0 .4rem}
+.jl-region-label{font-size:.78rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.jl-region-select{padding:.4rem .65rem;border-radius:10px;border:1px solid rgba(120,120,120,.3);background:transparent;color:inherit;font:inherit;font-size:.88rem;min-width:9rem}
+.jl-region-select:focus{outline:2px solid rgba(214,69,69,.35);outline-offset:1px}
+.jl-region-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.18rem .55rem;border-radius:999px;font-size:.74rem;border:1px solid rgba(120,120,120,.28)}
+.jl-region-badge--auto{border-color:rgba(45,160,110,.45);background:rgba(45,160,110,.1);color:#1f8a5b}
+.jl-region-ip{font-size:.72rem;color:var(--muted)}
+.jl-region-msg{margin:.4rem 0 0;font-size:.8rem}
+.jl-region-tip{margin:.55rem 0 0;font-size:.76rem;line-height:1.6}
+.jl-offsite-list{list-style:none;margin:.15rem 0 0;padding:0}
+.jl-offsite-list li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.5rem 0;border-bottom:1px dashed rgba(120,120,120,.22)}
+.jl-offsite-list li:last-child{border-bottom:0}
+.jl-offsite-name a{color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(214,69,69,.4)}
+.jl-offsite-name a:hover{color:#d64545}
+@media (max-width:640px){
+  .jl-region-select{flex:1 1 8rem;min-width:0}
+  .jl-region-ip{display:none}
+  .jl-offsite-list li{flex-direction:column;align-items:flex-start;gap:.15rem}
+}

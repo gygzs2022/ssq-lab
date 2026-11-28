@@ -3133,6 +3133,52 @@
     return '<article class="card jl-card"><div class="jl-card-head"><h3>' + esc(title) + '</h3>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' + body + '</article>';
   }
 
+  // 地区选择：优先「按 IP 自动识别」结果，手动选择记录在本机，可一键恢复自动
+  var REGION_STATE = { info: null, loading: false, error: '' };
+  var REGION_FALLBACK = '吉林';
+
+  function regionMonitored() {
+    var jl = window.__JL__ || {};
+    var rc = jl.regionConfig || {};
+    return rc.monitored || jl.monitoredRegion || jl.region || REGION_FALLBACK;
+  }
+  function regionList() {
+    var jl = window.__JL__ || {};
+    var rc = jl.regionConfig || {};
+    var info = REGION_STATE.info || {};
+    var arr = Array.isArray(info.regions) && info.regions.length ? info.regions : (Array.isArray(rc.regions) ? rc.regions : []);
+    return arr.filter(function (r) { return r && r.name; });
+  }
+  function regionSelected() {
+    var names = regionList().map(function (r) { return r.name; });
+    var stored = '';
+    try { stored = localStorage.getItem('ssq-region') || ''; } catch (e) {}
+    if (stored && (!names.length || names.indexOf(stored) >= 0)) return stored;
+    var info = REGION_STATE.info || {};
+    if (info.region && (!names.length || names.indexOf(info.region) >= 0)) return info.region;
+    return regionMonitored();
+  }
+  function fetchRegionInfo(force, then) {
+    if (REGION_STATE.loading) return;
+    if (REGION_STATE.info && !force) { if (then) then(REGION_STATE.info); return; }
+    REGION_STATE.loading = true;
+    var finish = function () {
+      REGION_STATE.loading = false;
+      if (then) then(REGION_STATE.info);
+      renderJilin();
+    };
+    try {
+      fetch('/api/region', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (j && j.ok !== false) { REGION_STATE.info = j; window.__SSQ_REGION__ = j; }
+          else if (j && j.message) REGION_STATE.error = String(j.message);
+        })
+        .catch(function () { REGION_STATE.error = '无法连接 /api/region'; })
+        .then(finish, finish);
+    } catch (e) { REGION_STATE.error = String((e && e.message) || e); finish(); }
+  }
+
   function renderJilin() {
     var grid = $('jilinGrid');
     if (!grid) return;
@@ -3156,7 +3202,73 @@
       return;
     }
 
+    if (!REGION_STATE.info && !REGION_STATE.loading) fetchRegionInfo(false, null);
+
     var cards = [];
+    var mon = regionMonitored();
+    var sel = regionSelected();
+    var regions = regionList();
+    var info = REGION_STATE.info || {};
+
+    // 标题 / 副标题跟随监控地区（默认 吉林）
+    var jlTitle = $('jilinTitle');
+    var jlDesc = $('jilinDesc');
+    if (jlTitle) jlTitle.textContent = mon + '双色球专区';
+    var jlKicker = document.querySelector('#jilin .kicker');
+    if (jlKicker) jlKicker.textContent = mon === '吉林' ? 'JILIN' : mon + ' PROVINCE';
+    var jlTabName = document.querySelector('#tabBar [data-tab="jilin"] .tab-name');
+    if (jlTabName) jlTabName.textContent = mon + '专区';
+    if (jlDesc) {
+      jlDesc.textContent = mon + '省福彩政策、公益金、派奖活动、本地中奖与兑奖规则。数据由' + mon +
+        '研究员采集自官方渠道，每日更新。' + (sel !== mon ? ' 当前查看' + sel + '的官方入口与本地中奖。' : '');
+    }
+
+    // 访问地区（按 IP 自动识别 / 手动切换）
+    var rgHtml = [];
+    rgHtml.push('<div class="jl-region-row">');
+    rgHtml.push('<label class="jl-region-label" for="jlRegionSelect">地区</label>');
+    rgHtml.push('<select id="jlRegionSelect" class="jl-region-select" data-region-select="1">');
+    for (var ri = 0; ri < regions.length; ri++) {
+      var rn = regions[ri].name;
+      rgHtml.push('<option value="' + esc(rn) + '"' + (rn === sel ? ' selected' : '') + '>' + esc(rn) + (rn === mon ? '（监控）' : '') + '</option>');
+    }
+    if (!regions.length) rgHtml.push('<option value="' + esc(sel) + '" selected>' + esc(sel) + '</option>');
+    rgHtml.push('</select>');
+    if (info.auto && info.region) {
+      rgHtml.push('<span class="jl-region-badge jl-region-badge--auto">已按 IP 自动识别：' + esc(info.region) + '</span>');
+    } else if (info.reason === 'private-ip') {
+      rgHtml.push('<span class="jl-region-badge">局域网访问 · 默认 ' + esc(info.defaultRegion || mon) + '</span>');
+    } else {
+      rgHtml.push('<span class="jl-region-badge">默认地区：' + esc(info.defaultRegion || mon) + '</span>');
+    }
+    if (info.ip) rgHtml.push('<span class="jl-region-ip mono">IP ' + esc(info.ip) + '</span>');
+    rgHtml.push('<button type="button" class="btn btn-ghost btn-sm" data-region-auto="1">按 IP 重新识别</button>');
+    rgHtml.push('</div>');
+    if (info.message) rgHtml.push('<p class="jl-region-msg">' + esc(info.message) + '</p>');
+    else if (REGION_STATE.error) rgHtml.push('<p class="jl-region-msg muted">' + esc(REGION_STATE.error) + '</p>');
+    rgHtml.push('<p class="muted jl-region-tip">切换地区会同步「官方入口」与该省份的「本地中奖」统计；政策、公益金与告警仍来自监控地区（' + esc(mon) + '）。手动选择会记在本机，点「按 IP 重新识别」即可恢复自动。</p>');
+    cards.push(jlCard('访问地区', '按访客公网 IP 自动识别，也可手动切换', rgHtml.join('')));
+
+    // 官方入口（随选中地区变化）
+    var selCfg = null;
+    for (var si = 0; si < regions.length; si++) { if (regions[si].name === sel) { selCfg = regions[si]; break; } }
+    var offs = selCfg && Array.isArray(selCfg.official) ? selCfg.official : [];
+    var ofHtml = [];
+    if (offs.length) {
+      ofHtml.push('<ul class="jl-offsite-list">');
+      for (var oi = 0; oi < offs.length; oi++) {
+        var off = offs[oi] || {};
+        var host = '';
+        try { host = new URL(off.url).host; } catch (e) { host = ''; }
+        ofHtml.push('<li><span class="jl-offsite-name">' + linkHTML(off.name || '官方渠道', off.url) + '</span><span class="muted mono">' + esc(host) + '</span></li>');
+      }
+      ofHtml.push('</ul>');
+    } else {
+      ofHtml.push('<p class="muted">' + esc(sel) + ' 暂无内置官方入口。可先访问 ' + linkHTML('中国福彩网', 'https://www.cwl.gov.cn/') + ' 查询全国开奖与政策，或在 config/regions.json 中为该地区补充 official 链接后重跑抓取。</p>');
+    }
+    ofHtml.push('<p class="muted jl-region-tip">链接来自 config/regions.json，可自行增删；点开为官方站点新窗口。</p>');
+    cards.push(jlCard('官方入口 · ' + sel, '该地区福彩 / 财政 / 民政官方站点', ofHtml.join('')));
+
     // 监控状态
     var monitoring = jl.monitoring || {};
     var mHtml = [];
@@ -3173,9 +3285,11 @@
       mHtml.push('</ul>');
     }
     if (monitoring.editable) {
-      mHtml.push('<p class="muted jl-source-hint">来源可自行更换或增删：编辑 config/jilin-sources.json（或设置 JILIN_SOURCE_URLS 环境变量），再运行一次抓取脚本即可生效。</p>');
+      mHtml.push('<p class="muted jl-source-hint">' + (mon === '吉林'
+        ? '来源可自行更换或增删：编辑 config/jilin-sources.json（或设置 JILIN_SOURCE_URLS 环境变量），再运行一次抓取脚本即可生效。'
+        : '监控地区由 config/regions.json 的 monitored 字段决定（默认「吉林」，也可用 REGION 环境变量覆盖）；来源为该地区 official 入口 + 中国福彩网，改配置后重跑 scripts/fetch_jilin.mjs 生效。') + '</p>');
     }
-    cards.push('<article class="card jl-card jl-status-card"><div class="jl-card-head"><h3>吉林福彩监控</h3><p>官方渠道内容监控，更新自动同步到本页</p></div>' + mHtml.join('') + '</article>');
+    cards.push('<article class="card jl-card jl-status-card"><div class="jl-card-head"><h3>' + esc(mon) + '福彩监控</h3><p>官方渠道内容监控，更新自动同步到本页</p></div>' + mHtml.join('') + '</article>');
 
     // 政策动态
     var policies = Array.isArray(jl.policies) ? jl.policies.slice(0, 8) : [];
@@ -3196,7 +3310,7 @@
       }
       pHtml.push('</ul>');
     }
-    cards.push(jlCard('政策与公告', '国家 / 吉林省级政策、派奖与监管动态', pHtml.join('')));
+    cards.push(jlCard('政策与公告', '国家 / ' + mon + ' 省级政策、派奖与监管动态' + (sel !== mon ? '（当前地区 ' + sel + ' 暂无独立政策源）' : ''), pHtml.join('')));
 
     // 公益金
     var welfare = jl.welfare || {};
@@ -3227,17 +3341,24 @@
       wHtml.push('</ul>');
     }
     if (!wHtml.length) wHtml.push('<p class="muted">暂无公益金数据。</p>');
-    cards.push(jlCard('彩票公益金', '吉林省分配与公益项目', wHtml.join('')));
+    cards.push(jlCard('彩票公益金', mon + '分配与公益项目' + (sel !== mon ? '（监控地区：' + mon + '）' : ''), wHtml.join('')));
 
-    // 本地中奖
+    // 本地中奖（随选中地区切换，数据来自开奖公告的省份统计）
     var wins = jl.localWins || {};
+    var bp = wins.byProvince && typeof wins.byProvince === 'object' ? wins.byProvince : {};
+    var wsel = bp[sel] || null;
+    var useMon = !wsel && sel === mon;
+    var cnt30 = wsel ? wsel.count30d : (useMon ? wins.count30d : 0);
+    var totalCnt = wsel ? wsel.totalCount : (useMon ? wins.totalCount : 0);
+    var sharePct = wsel ? wsel.sharePct : (useMon ? wins.jilinSharePct : null);
     var lHtml = [];
     lHtml.push('<div class="jl-kpis">');
-    lHtml.push('<div class="jl-kpi"><span>近 30 天</span><b>' + (isNum(wins.count30d) ? wins.count30d + ' 注' : '—') + '</b></div>');
-    lHtml.push('<div class="jl-kpi"><span>累计</span><b>' + (isNum(wins.totalCount) ? fmtInt(wins.totalCount) + ' 注' : '—') + '</b></div>');
-    lHtml.push('<div class="jl-kpi"><span>吉林占比</span><b>' + (isNum(wins.jilinSharePct) ? wins.jilinSharePct.toFixed(2) + '%' : '—') + '</b></div>');
+    lHtml.push('<div class="jl-kpi"><span>近 30 天</span><b>' + (isNum(cnt30) ? cnt30 + ' 注' : '—') + '</b></div>');
+    lHtml.push('<div class="jl-kpi"><span>累计</span><b>' + (isNum(totalCnt) ? fmtInt(totalCnt) + ' 注' : '—') + '</b></div>');
+    lHtml.push('<div class="jl-kpi"><span>占全国</span><b>' + (isNum(sharePct) ? sharePct.toFixed(2) + '%' : '—') + '</b></div>');
     lHtml.push('</div>');
-    var recents = Array.isArray(wins.recent) ? wins.recent.slice(0, 8) : [];
+    var recents = wsel && Array.isArray(wsel.recent) ? wsel.recent : (useMon && Array.isArray(wins.recent) ? wins.recent : []);
+    recents = recents.slice(0, 8);
     if (recents.length) {
       lHtml.push('<ul class="win-list">');
       for (var w = 0; w < recents.length; w++) {
@@ -3248,7 +3369,7 @@
     } else {
       lHtml.push('<p class="muted">暂无本地中奖记录。</p>');
     }
-    cards.push(jlCard('吉林本地中奖', '吉林省双色球一等奖动态', lHtml.join('')));
+    cards.push(jlCard(sel + '本地中奖', sel + '双色球一等奖动态（按开奖公告省份统计）', lHtml.join('')));
 
     // 兑奖规则
     var rules = jl.rules || {};
@@ -3263,7 +3384,7 @@
     }
     rHtml.push('</dl>');
     if (!ruleKeys) rHtml.push('<p class="muted">暂无规则数据。</p>');
-    cards.push(jlCard('兑奖与购彩规则', '吉林省福彩兑奖指引', rHtml.join('')));
+    cards.push(jlCard('兑奖与购彩规则', mon + '福彩兑奖指引' + (sel !== mon ? '（监控地区：' + mon + '）' : ''), rHtml.join('')));
 
     // 提醒
     var alerts = Array.isArray(jl.alerts) ? jl.alerts.slice(0, 6) : [];
@@ -3279,6 +3400,22 @@
     }
 
     grid.innerHTML = cards.join('');
+
+    if (!grid.__regionBound) {
+      grid.__regionBound = true;
+      grid.addEventListener('change', function (e) {
+        var t = e.target;
+        if (!t || !t.getAttribute || !t.getAttribute('data-region-select')) return;
+        try { localStorage.setItem('ssq-region', t.value); } catch (err) {}
+        renderJilin();
+      });
+      grid.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('[data-region-auto]') : null;
+        if (!t) return;
+        try { localStorage.removeItem('ssq-region'); } catch (err) {}
+        fetchRegionInfo(true, null);
+      });
+    }
   }
 
   // ================================================================
