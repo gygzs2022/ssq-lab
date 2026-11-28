@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "note": "监控来源配置。sources 中每一项按 id 覆盖内置来源，也可以写新的 id 追加来源；enabled: false 可停用某个来源；parser 可选 anchors / cwl-list / cwl-policy / cwl-api；urls 可选（同一栏目多页）。修改后运行 node scripts/fetch_jilin.mjs 生效。",
+  "sources": [
+    {
+      "id": "jl-mzt",
+      "name": "吉林省民政厅 · 通知公告",
+      "url": "https://mzt.jl.gov.cn/xxgk_2643/tzgg/",
+      "urls": [
+        "https://mzt.jl.gov.cn/xxgk_2643/tzgg/",
+        "https://mzt.jl.gov.cn/xxgk_2643/tzgg/index_1.html",
+        "https://mzt.jl.gov.cn/xxgk_2643/tzgg/index_2.html"
+      ],
+      "type": "官方公告",
+      "parser": "anchors",
+      "keywords": [
+        "福彩",
+        "彩票",
+        "公益金"
+      ],
+      "note": "吉林省福利彩票发行中心主管单位（省民政厅）通知公告栏目，含福彩公益金使用情况公告；抓取前 3 页",
+      "enabled": true
+    },
+    {
+      "id": "jl-czt",
+      "name": "吉林省财政厅 · 通知公告",
+      "url": "https://czt.jl.gov.cn/xwfb/tzgg/",
+      "urls": [
+        "https://czt.jl.gov.cn/xwfb/tzgg/",
+        "https://czt.jl.gov.cn/xwfb/tzgg/index_1.html",
+        "https://czt.jl.gov.cn/xwfb/tzgg/index_2.html"
+      ],
+      "type": "官方公告",
+      "parser": "anchors",
+      "keywords": [
+        "彩票",
+        "公益金"
+      ],
+      "note": "省级彩票公益金筹集分配使用情况的法定公告发布渠道；抓取前 3 页",
+      "enabled": true
+    },
+    {
+      "id": "cwl-gyjmx",
+      "name": "中国福彩网 · 公益金使用公告",
+      "url": "https://www.cwl.gov.cn/fcgy/gyjxm/",
+      "type": "政策法规",
+      "parser": "cwl-list",
+      "keywords": [
+        "公益金",
+        "彩票",
+        "福彩"
+      ],
+      "note": "中国福利彩票发行管理中心官网公益金公告栏目（含财政部/民政部/各省公告）",
+      "enabled": true
+    },
+    {
+      "id": "cwl-czb",
+      "name": "中国福彩网 · 政策法规（财政部）",
+      "url": "https://www.cwl.gov.cn/zcfg/czb/",
+      "type": "政策法规",
+      "parser": "cwl-policy",
+      "keywords": [
+        "彩票",
+        "公益金",
+        "管理"
+      ],
+      "note": "财政部彩票管理相关规章与规范性文件",
+      "enabled": true
+    },
+    {
+      "id": "cwl-ssq-api",
+      "name": "中国福彩网 · 双色球开奖数据 API",
+      "url": "https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=ssq&issueCount=5",
+      "type": "开奖数据",
+      "parser": "cwl-api",
+      "keywords": [
+        "双色球"
+      ],
+      "note": "官方开奖结果 JSON 接口，用于识别吉林省一等奖中出动态",
+      "enabled": true
+    },
+    {
+      "id": "jlfc",
+      "name": "吉林福彩网（官网）",
+      "url": "https://www.jlfc.com.cn/",
+      "type": "省级福彩官网",
+      "parser": "anchors",
+      "keywords": [
+        "福彩",
+        "双色球",
+        "公益金",
+        "派奖",
+        "兑奖"
+      ],
+      "note": "吉林省福利彩票发行管理中心官方网站；如需换成其他省级福彩官网，改这里的 name/url 即可（或用 JILIN_SOURCE_URLS 环境变量）",
+      "enabled": true
+    }
+  ]
+}

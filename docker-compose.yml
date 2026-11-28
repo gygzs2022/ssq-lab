@@ -1,0 +1,31 @@
+# 双色球数据研究站 —— 飞牛 fnOS / 任意 Docker 主机
+# 部署: 把整个项目目录拷到 NAS 后, 在目录内执行  docker compose up -d
+# 访问: http://<NAS_IP>:8788
+services:
+  ssq-tracker:
+    build: .
+    image: ssq-tracker:latest
+    container_name: ssq-tracker
+    restart: unless-stopped
+    ports:
+      - "8788:8788"
+    environment:
+      TZ: Asia/Shanghai
+      PORT: "8788"
+      HOST: 0.0.0.0
+      # 可选: 更新后推送 (ntfy / ServerChan / 自建 webhook, POST JSON: {title,text})
+      # NOTIFY_WEBHOOK: "https://ntfy.sh/你的主题"
+      # 可选: 保护手动刷新接口 (访问 /api/refresh?token=xxx)
+      # REFRESH_TOKEN: "换成一串随机字符"
+      # 可选: AI 点评 (OpenAI 兼容接口), 设置后每期生成一段分析
+      # LLM_API_KEY: "sk-..."
+      # LLM_BASE_URL: "https://api.deepseek.com"
+      # LLM_MODEL: "deepseek-chat"
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

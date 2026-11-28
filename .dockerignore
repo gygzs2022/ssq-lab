@@ -1,0 +1,9 @@
+node_modules
+.git
+deploy/*.zip
+deploy/*.tar.gz
+docs/screenshots
+data/.backup
+*.bat
+*.ps1
+_tmp*

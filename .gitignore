@@ -1,0 +1,45 @@
+# 依赖与运行时
+node_modules/
+runtime/
+*.log
+data/tracker.log
+
+# 本地个人数据（每次运行生成，不入库）
+data/chat.json
+data/ledger.json
+data/.backup/
+
+# 站点截图（含真实地址与个人账目，不入库）
+docs/screenshots/
+
+# 部署产物
+deploy/*.tar.gz
+deploy/*.zip
+
+# 密钥与环境
+.env
+.env.*
+!.env.example
+
+# 临时排障脚本（见 docs；不会入库）
+_*.sh
+_*.ps1
+
+# 输入法/软件自动备份残留
+Backup/
+%SystemDrive%/
+
+# 输入法/系统残留（不应入库）
+*.stat
+*.db
+sgim_*.bin
+inputstat.dat
+share.config
+user.config
+*.user.config
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

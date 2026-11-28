@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>双色球数据研究站 · 15 年开奖数据与概率分析</title>
+<meta name="description" content="基于 2011—2026 共 2394 期双色球开奖数据的研究站：最新开奖、下期推荐、红蓝球频次与遗漏、和值分布、奖级概率与期望值、吉林专区与每期分析归档。" />
+<meta name="color-scheme" content="dark light" />
+<link rel="stylesheet" href="assets/styles.css?v=20261113g" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e63946'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#d64545" />
+<link rel="apple-touch-icon" href="/assets/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="双色球研究站" />
+<script>
+  // 首屏前应用主题，避免闪烁；主题偏好存 localStorage，file:// 下不可用时静默降级。
+  (function () {
+    try {
+      var t = localStorage.getItem('ssq-theme');
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { /* 忽略 */ }
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="page-decor" aria-hidden="true"></div>
+
+<!-- ============ 顶部 ============ -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="双色球数据研究站 首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">
+        <strong>双色球数据研究站</strong>
+        <em>SSQ DATA LAB · 2011—2026</em>
+      </span>
+    </a>
+    <div class="header-meta">
+      <span class="update-chip" id="updateChip" title="数据文件更新时间">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="updateChipText">数据加载中…</span>
+      </span>
+      <div class="header-btns">
+        <button class="btn btn-ghost" id="refreshBtn" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" /></svg>
+          <span class="btn-label">刷新数据</span>
+        </button>
+        <button class="btn btn-icon" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="页面导航">
+  <div class="wrap nav-inner">
+    <div class="tabs" id="tabBar" role="tablist" aria-label="板块切换"></div>
+  </div>
+</nav>
+
+<main id="main">
+  <span id="top" class="anchor"></span>
+
+  <!-- ============ 最新开奖 + 倒计时 ============ -->
+  <section class="wrap hero" id="latest" aria-label="最新开奖与下期倒计时">
+    <article class="card hero-main" id="latestPanel">
+      <div class="skeleton skeleton-hero" aria-hidden="true"></div>
+    </article>
+    <div class="hero-side">
+      <article class="card countdown-card" id="countdownPanel">
+        <div class="skeleton" aria-hidden="true"></div>
+      </article>
+      <article class="card schedule-card" id="schedulePanel">
+        <div class="skeleton" aria-hidden="true"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 推荐区 ============ -->
+  <section class="wrap section" id="recommend" aria-labelledby="recommendTitle">
+    <header class="section-head">
+      <p class="kicker">RECOMMENDATION</p>
+      <h2 id="recommendTitle">本期号码研究</h2>
+      <p class="section-desc" id="recommendMeta">三模式号码由 NAS 在每期开奖后调用大模型生成（基于全部历史数据）。</p>
+    </header>
+    <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="推荐模式切换">
+      <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="engine">
+        <span class="mode-tab-kicker">MODE 1</span>引擎模式
+      </button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="user-v1">
+        <span class="mode-tab-kicker">MODE 2</span>用户规则 v1
+      </button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="user-v2">
+        <span class="mode-tab-kicker">MODE 3</span>用户规则 v2
+      </button>
+    </div>
+    <p class="mode-desc" id="modeDesc"></p>
+    <div class="promo" id="promoBanner" aria-live="polite"></div>
+    <div class="rec-grid">
+      <article class="card rec-card" id="recSingle" aria-label="2 元单式推荐"></article>
+      <article class="card rec-card rec-card--seven" id="recSeven" aria-label="28 元 7+2 复式推荐"></article>
+    </div>
+    <div class="rec-rules" id="recRules" hidden></div>
+    <div class="rec-foot" id="recFoot"></div>
+  </section>
+
+  <!-- ============ 规则模式 ============ -->
+  <section class="wrap section" id="rulesmode" aria-labelledby="rulesModeTitle">
+    <header class="section-head">
+      <p class="kicker">RULE MODES</p>
+      <h2 id="rulesModeTitle">规则模式</h2>
+      <p class="section-desc">三模式号码现在<b>由大模型生成</b>：开奖结果入档后，把历史数据喂给模型，模型从本地算出的“合规候选池”中挑选（v1/v2 的硬规则由本地校验保证），并给出理由。下表的 20 期回放与 300 期回测是<b>本地算法参考</b>，用于对照，不代表大模型历史战绩。</p>
+    </header>
+    <div class="rules-defs" id="rulesDefs"></div>
+    <div class="rules-replay" id="rulesReplayPanel">
+      <div class="card rules-card">
+        <div class="skeleton" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="rules-summary" id="rulesSummary"></div>
+  </section>
+
+  <!-- ============ 推荐命中追踪 (样本外回放) ============ -->
+  <section class="wrap section" id="chat" aria-labelledby="chatTitle">
+    <header class="section-head">
+      <p class="kicker">ASSISTANT</p>
+      <h2 id="chatTitle">站内对话</h2>
+      <p class="section-desc">手机连同一局域网即可使用：直接说「131期买了2注共4元没中」也会自动记进账本。仅对话内容会发送给模型接口。</p>
+    </header>
+    <div class="chat-grid">
+      <div class="card chat-card">
+        <div class="chat-log" id="chatLog"><p class="muted">正在加载对话…</p></div>
+        <div class="chat-quick" id="chatQuick">
+          <button type="button" data-q="下期三种模式推荐号码是什么？简要说依据">下期号码</button>
+          <button type="button" data-q="帮我总结这期开奖的关键形态">本期形态</button>
+          <button type="button" data-q="我当前购彩台账的累计投入、中奖和盈亏是多少？">累计盈亏</button>
+          <button type="button" data-q="我想登记购彩记录，需要提供哪些字段？">怎么记账</button>
+        </div>
+        <form class="chat-input" id="chatForm">
+          <textarea id="chatText" rows="2" placeholder="例如：131期买了 2 注单式共 4 元，没中，帮我记一下"></textarea>
+          <button type="submit" class="btn btn-primary" id="chatSend">发送</button>
+        </form>
+        <p class="chat-hint muted" id="chatHint">连接 NAS 服务后可用</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="ledger" aria-labelledby="ledgerTitle">
+    <header class="section-head">
+      <p class="kicker">MY LEDGER</p>
+      <h2 id="ledgerTitle">购彩账本</h2>
+      <p class="section-desc">记录每期投入、注数、中奖与盈亏，自动算累计走势与回报率。同期号+同模式会覆盖更新，数据存 NAS 本地，可导出 CSV。</p>
+    </header>
+
+    <div class="ledger-kpis" id="ledgerKpis"></div>
+
+    <div class="card ledger-chart-card">
+      <div class="ledger-chart-head">
+        <h3>累计盈亏走势</h3>
+        <span class="muted" id="pnlChartNote"></span>
+      </div>
+      <div class="ledger-chart" id="pnlChart"></div>
+    </div>
+
+    <div class="ledger-grid">
+      <div class="card">
+        <h3 id="ledgerFormTitle">记一笔</h3>
+        <form id="ledgerForm" class="ledger-form">
+          <label>期号<input id="ledIssue" inputmode="numeric" placeholder="2026131" required></label>
+          <label>日期<input id="ledDate" type="date"></label>
+          <label>模式<select id="ledMode">
+            <option value="engine">引擎模式</option>
+            <option value="user-v1">规则 v1</option>
+            <option value="user-v2">规则 v2</option>
+            <option value="mixed">混合/自选</option>
+            <option value="other">其他</option>
+          </select></label>
+          <label>注数<input id="ledBets" type="number" min="0" step="1" placeholder="1"></label>
+          <label>投入(元)<input id="ledAmount" type="number" min="0" step="0.01" placeholder="2"></label>
+          <label>中奖(元)<input id="ledWin" type="number" min="0" step="0.01" placeholder="留空可自动算"></label>
+          <label class="ledger-note">备注<input id="ledNote" placeholder="选填"></label>
+          <div class="ledger-actions">
+            <button type="submit" class="btn btn-primary">保存</button>
+            <button type="button" class="btn" id="ledAuto">按推荐自动填中奖</button>
+            <button type="button" class="btn" id="ledReset">清空表单</button>
+          </div>
+        </form>
+        <p class="muted ledger-tip" id="ledgerTip">提示：填好期号后点「按推荐自动填中奖」，会用官方开奖号和三种模式推荐逐注结算。</p>
+      </div>
+      <div class="card">
+        <h3>分模式 / 分月</h3>
+        <div id="ledgerBreakdowns"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ledger-toolbar">
+        <label>模式 <select id="ledFilterMode">
+          <option value="">全部</option>
+          <option value="engine">引擎模式</option>
+          <option value="user-v1">规则 v1</option>
+          <option value="user-v2">规则 v2</option>
+          <option value="mixed">混合/自选</option>
+          <option value="other">其他</option>
+        </select></label>
+        <label>范围 <select id="ledFilterRange">
+          <option value="">全部</option>
+          <option value="30">最近 30 期</option>
+          <option value="90">最近 90 期</option>
+        </select></label>
+        <span class="ledger-toolbar-right">
+          <a class="btn" href="/api/ledger/export.csv" download>导出 CSV</a>
+        </span>
+      </div>
+      <div class="table-scroll"><table class="ledger-table">
+        <thead><tr>
+          <th>期号</th><th>日期</th><th>模式</th><th class="num">注数</th><th class="num">投入</th>
+          <th class="num">中奖</th><th class="num">盈亏</th><th class="num">累计</th><th class="num">回报率</th><th>备注</th><th></th>
+        </tr></thead>
+        <tbody id="ledgerBody"><tr><td colspan="11" class="muted">加载中…</td></tr></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="hittrack" aria-labelledby="hitTrackTitle">
+    <header class="section-head">
+      <p class="kicker">HIT TRACK</p>
+      <h2 id="hitTrackTitle">推荐命中追踪</h2>
+      <p class="section-desc">最近 20 期逐期回放：<b>只用该期之前的数据</b>生成推荐，再与真实开奖对比。属于样本外检验，不含未来函数；完整回测由分析引擎提供。</p>
+    </header>
+    <div class="card hit-card" id="hitTrackPanel">
+      <div class="skeleton" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 跨模型对照测试 ============ -->
+  <section class="wrap section" id="external" aria-labelledby="externalTitle">
+    <header class="section-head">
+      <p class="kicker">CROSS-MODEL</p>
+      <h2 id="externalTitle">跨模型对照测试</h2>
+      <p class="section-desc">其他 AI / 他人提交的推荐号码<b>原样登记、不删改</b>，与本站引擎在同一期、同一套规则下结算。单期结果随机性极大，不构成能力评判，请以多期样本看待。</p>
+    </header>
+    <div class="card ext-card" id="externalPanel">
+      <div class="skeleton" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 开奖数据 ============ -->
+  <section class="wrap section" id="draws" aria-labelledby="drawsTitle">
+    <header class="section-head">
+      <p class="kicker">DRAW ARCHIVE</p>
+      <h2 id="drawsTitle">15 年开奖数据</h2>
+      <p class="section-desc">默认展示最近 100 期，支持按年份筛选与关键词搜索（期号 / 日期 / 号码）。红球保持常用红色系，蓝球蓝色。</p>
+    </header>
+    <div class="card table-card">
+      <div class="toolbar">
+        <label class="field">
+          <span>年份</span>
+          <select id="yearFilter">
+            <option value="">全部年份</option>
+          </select>
+        </label>
+        <label class="field field--search">
+          <span>搜索</span>
+          <input id="drawSearch" type="search" placeholder="期号 / 日期 / 号码，如 2026129、11-10、03" autocomplete="off" spellcheck="false" />
+        </label>
+        <p class="toolbar-meta" id="tableMeta">—</p>
+      </div>
+      <div class="table-scroll">
+        <table class="draw-table" id="drawTable">
+          <thead>
+            <tr>
+              <th scope="col">期号</th>
+              <th scope="col">开奖日期</th>
+              <th scope="col">红球</th>
+              <th scope="col">蓝球</th>
+              <th scope="col" class="num">和值</th>
+              <th scope="col" class="num">跨度</th>
+              <th scope="col">奇偶</th>
+              <th scope="col" class="num">一等奖</th>
+            </tr>
+          </thead>
+          <tbody id="drawTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 图表区 ============ -->
+  <section class="wrap section" id="charts" aria-labelledby="chartsTitle">
+    <header class="section-head">
+      <p class="kicker">CHARTS</p>
+      <h2 id="chartsTitle">数据图表</h2>
+      <p class="section-desc">全部图表为手写 SVG / CSS 绘制，不依赖任何图表库；数值基于全部 2394 期开奖计算。</p>
+    </header>
+    <div class="chart-grid">
+      <article class="card chart-card span-8" id="chartRedHeat" aria-label="红球频次热力格"></article>
+      <article class="card chart-card span-4" id="chartOmission" aria-label="遗漏排行"></article>
+      <article class="card chart-card span-4" id="chartBlueFreq" aria-label="蓝球频次"></article>
+      <article class="card chart-card span-8" id="chartSum" aria-label="和值分布"></article>
+      <article class="card chart-card span-5" id="chartOddEven" aria-label="奇偶分布"></article>
+      <article class="card chart-card span-4" id="chartZones" aria-label="三区分布"></article>
+      <article class="card chart-card span-3" id="chartSpan" aria-label="跨度分布"></article>
+      <article class="card chart-card span-6" id="chartYear" aria-label="年度出号趋势"></article>
+      <article class="card chart-card span-6" id="chartJackpot" aria-label="一等奖单注奖金走势"></article>
+    </div>
+  </section>
+
+  <!-- ============ 概率分析 ============ -->
+  <section class="wrap section" id="probability" aria-labelledby="probTitle">
+    <header class="section-head">
+      <p class="kicker">PROBABILITY</p>
+      <h2 id="probTitle">概率与期望值</h2>
+      <p class="section-desc">双色球为独立随机事件：每期 17,721,088 种等可能组合。以下概率与期望值由规则与真实销量/奖金数据推导。</p>
+    </header>
+    <div class="prob-layout">
+      <article class="card prob-card span-8" id="probTable" aria-label="奖级概率表"></article>
+      <article class="card prob-side span-4" id="probSide" aria-label="期望值与返奖率"></article>
+      <article class="card prob-notes span-12" id="probNotes" aria-label="随机性与热号说明"></article>
+      <article class="card prob-backtest span-12" id="probBacktest" aria-label="回测对比"></article>
+    </div>
+  </section>
+
+  <!-- ============ 吉林专区 ============ -->
+  <section class="wrap section" id="jilin" aria-labelledby="jilinTitle">
+    <header class="section-head">
+      <p class="kicker">JILIN</p>
+      <h2 id="jilinTitle">吉林双色球专区</h2>
+      <p class="section-desc">吉林省福彩政策、公益金、派奖活动、本地中奖与兑奖规则。数据由吉林研究员采集自官方渠道，每日更新。</p>
+    </header>
+    <div class="jl-grid" id="jilinGrid">
+      <article class="card jl-card"><div class="skeleton" aria-hidden="true"></div></article>
+    </div>
+  </section>
+
+  <!-- ============ 分析归档 ============ -->
+  <section class="wrap section" id="ainotes" aria-labelledby="aiNotesTitle">
+    <header class="section-head">
+      <p class="kicker">AUTO ANALYSIS</p>
+      <h2 id="aiNotesTitle">自动分析</h2>
+      <p class="section-desc">每期开奖后由 NAS 自动生成（规则版零成本；配置大模型接口后切换为 AI 文风）。内容基于公开数据与本站三模式号码，不构成投注建议。</p>
+    </header>
+    <div class="archive-list" id="aiNotesList">
+      <article class="card archive-empty"><div class="skeleton" aria-hidden="true"></div></article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="archive" aria-labelledby="archiveTitle">
+    <header class="section-head">
+      <p class="kicker">ARCHIVE</p>
+      <h2 id="archiveTitle">每期分析归档</h2>
+      <p class="section-desc">最近若干期的分析摘要与推荐，可逐期展开查看完整推荐与 14 注明细。归档中的号码即当期实际发布给模型/用户的号码（发布号=结算号）。</p>
+    </header>
+    <div class="archive-list" id="archiveList">
+      <article class="card archive-empty"><div class="skeleton" aria-hidden="true"></div></article>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark--sm" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <strong>双色球数据研究站</strong>
+        <p>基于公开开奖数据的统计研究项目。所有号码推荐均为算法输出，不构成任何投注建议。</p>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>数据来源</h4>
+      <ul>
+        <li><a href="https://www.cwl.gov.cn/" target="_blank" rel="noopener noreferrer">中国福利彩票发行管理中心 cwl.gov.cn</a>（2013 年起，含销售额 / 奖池 / 中奖明细）</li>
+        <li><a href="https://datachart.500.com/ssq/" target="_blank" rel="noopener noreferrer">500.com 历史开奖</a>（2011—2012 补全）</li>
+        <li>吉林专区：吉林省福彩官方渠道（见各条政策来源链接）</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>免责声明</h4>
+      <p>彩票是随机游戏，每一组号码中奖概率完全相同，历史数据与统计模型不能预测未来开奖结果。本站推荐仅供研究与娱乐参考，请理性购彩、量力而行；未满 18 周岁不得购买彩票。</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span id="footerUpdated">数据更新时间：—</span>
+    <span>开奖数据共 <b id="footerCount">—</b> 期 · 页面无外链依赖 · 可离线打开</span>
+  </div>
+</footer>
+
+<!-- 复制失败时的手动复制弹层 -->
+<div class="dialog" id="copyDialog" hidden>
+  <div class="dialog-panel" role="dialog" aria-modal="true" aria-labelledby="copyDialogTitle">
+    <h3 id="copyDialogTitle">手动复制</h3>
+    <p class="dialog-desc">浏览器阻止了自动复制（常见于 file:// 环境）。请长按或全选下方文本后复制。</p>
+    <textarea id="copyDialogText" readonly rows="6" spellcheck="false"></textarea>
+    <div class="dialog-actions">
+      <button class="btn btn-primary" id="copyDialogClose" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============ 脚本：数据 → 引擎 → 可选数据 → 应用 ============ -->
+<!-- 数据层（Lead 维护）：window.__SSQ_DATA__ -->
+<script src="data/history.js"></script>
+<!-- 计算引擎（分析员维护）：window.SSQEngine，可能晚于页面完成；app.js 会容错并允许重试加载 -->
+<script src="assets/engine.js?v=20261113g"></script>
+<!-- 规则模式引擎（分析员维护）：window.SSQRules，可能晚于页面完成；app.js 会容错并允许重试加载 -->
+<script src="assets/rule-engine.js?v=20261113g"></script>
+<!-- 三模式 300 期回测归档（分析员生成）：window.__RULE_BT__，可能尚未生成 -->
+<script src="data/rules-backtest.js"></script>
+<!-- 吉林专区（吉林研究员维护）：window.__JL__，可能尚未生成 -->
+<script src="data/jilin.js"></script>
+<!-- 跨模型对照登记簿（Lead 维护）：window.__EXT__，可能尚未生成 -->
+<script src="data/external.js"></script>
+<!-- 自动分析（NAS 生成）：window.__AI_NOTES__，可能尚未生成 -->
+<script src="data/ai-notes.js"></script>
+<!-- 每期分析归档（分析员维护）：window.__PERIODS__，可能尚未生成 -->
+<script src="data/periods/index.js"></script>
+<!-- 应用逻辑 -->
+<script src="assets/app.js?v=20261113g"></script>
+<!-- 自动分析板块渲染 -->
+<script src="assets/ai-notes-view.js?v=20261113g"></script>
+<script src="assets/chat.js?v=20261113g"></script>
+<script src="assets/ledger.js?v=20261113g"></script>
+<script src="assets/tabs.js?v=20261113g"></script>
+<script>
+  // 注册 Service Worker（手机“添加到主屏幕”+ 离线兜底）；file:// 下跳过
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () { /* 忽略注册失败 */ });
+    });
+  }
+</script>
+</body>
+</html>
